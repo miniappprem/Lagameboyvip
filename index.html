@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>LAGAMEBOY VIP — Roue de la Fortune 3D</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,10 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #06040c;
-      --neon-pink: #ff00cc;
-      --neon-purple: #9d00ff;
-      --neon-cyan: #00f0ff;
+      --bg-deep: #040208;
+      --violet-main: #9333ea;
+      --violet-bright: #a855f7;
+      --violet-glow: #c084fc;
+      --violet-dark: #3b0764;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -34,9 +36,9 @@
       color: #f8fafc;
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-image:
-        radial-gradient(circle at 50% 35%, rgba(255, 0, 204, 0.16) 0%, transparent 55%),
-        radial-gradient(circle at 15% 85%, rgba(157, 0, 255, 0.14) 0%, transparent 50%),
-        radial-gradient(circle at 85% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 45%);
+        radial-gradient(circle at 50% 35%, rgba(147, 51, 234, 0.22) 0%, transparent 58%),
+        radial-gradient(circle at 15% 85%, rgba(88, 28, 135, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.14) 0%, transparent 48%);
     }
 
     .font-display {
@@ -44,48 +46,48 @@
     }
 
     .glass-panel {
-      background: rgba(14, 10, 26, 0.85);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 0, 204, 0.28);
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: rgba(10, 6, 20, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     .glass-card {
-      background: rgba(24, 18, 42, 0.75);
+      background: rgba(20, 12, 38, 0.78);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(168, 85, 247, 0.16);
     }
 
     .chrome-text {
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 48%, #64748b 54%, #f8fafc 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #e9d5ff 48%, #7e22ce 54%, #f3e8ff 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.9));
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.95));
     }
 
-    .neon-pink-text {
-      color: #ff2ae0;
-      text-shadow: 0 0 12px rgba(255, 0, 204, 0.8), 0 0 26px rgba(255, 0, 204, 0.45);
+    .neon-violet-text {
+      color: #c084fc;
+      text-shadow: 0 0 12px rgba(168, 85, 247, 0.85), 0 0 28px rgba(126, 34, 206, 0.6);
     }
 
     .btn-vip {
-      background: linear-gradient(135deg, #ff00cc 0%, #9d00ff 55%, #ff0099 100%);
+      background: linear-gradient(135deg, #7e22ce 0%, #a855f7 50%, #581c87 100%);
       background-size: 200% 200%;
       animation: gradientShift 4s ease infinite;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 4px 0 #5c0056, 0 10px 24px rgba(255, 0, 204, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(216, 180, 254, 0.4);
+      box-shadow: 0 4px 0 #2e1065, 0 10px 26px rgba(147, 51, 234, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.35);
       transition: transform 0.12s ease, filter 0.2s ease;
     }
 
     .btn-vip:hover:not(:disabled) {
-      filter: brightness(1.1);
+      filter: brightness(1.12);
     }
 
     .btn-vip:active:not(:disabled) {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #5c0056, 0 5px 14px rgba(255, 0, 204, 0.4);
+      box-shadow: 0 1px 0 #2e1065, 0 5px 14px rgba(147, 51, 234, 0.45);
     }
 
     @keyframes gradientShift {
@@ -96,11 +98,11 @@
 
     @keyframes pulseHalo {
       0%, 100% {
-        box-shadow: 0 0 28px rgba(255, 0, 204, 0.7), 0 0 65px rgba(157, 0, 255, 0.45);
+        box-shadow: 0 0 28px rgba(168, 85, 247, 0.75), 0 0 65px rgba(88, 28, 135, 0.55);
         transform: scale(1);
       }
       50% {
-        box-shadow: 0 0 46px rgba(255, 0, 204, 0.95), 0 0 90px rgba(0, 240, 255, 0.55);
+        box-shadow: 0 0 48px rgba(192, 132, 252, 0.95), 0 0 95px rgba(126, 34, 206, 0.7);
         transform: scale(1.03);
       }
     }
@@ -111,10 +113,10 @@
 
     @keyframes hubPulse {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(255, 0, 204, 0.8), 0 0 28px rgba(255, 0, 204, 0.9), inset 0 0 14px rgba(255, 255, 255, 0.5);
+        box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.85), 0 0 30px rgba(147, 51, 234, 0.95), inset 0 0 14px rgba(255, 255, 255, 0.45);
       }
       50% {
-        box-shadow: 0 0 0 14px rgba(255, 0, 204, 0), 0 0 40px rgba(0, 240, 255, 0.85), inset 0 0 18px rgba(255, 255, 255, 0.65);
+        box-shadow: 0 0 0 15px rgba(168, 85, 247, 0), 0 0 42px rgba(192, 132, 252, 0.9), inset 0 0 18px rgba(255, 255, 255, 0.65);
       }
     }
 
@@ -123,11 +125,11 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: 96px;
-      height: 96px;
+      width: 98px;
+      height: 98px;
       border-radius: 9999px;
-      background: radial-gradient(circle at 30% 30%, #ff52e5 0%, #c400b8 55%, #46006b 100%);
-      border: 3px solid #ffffff;
+      background: radial-gradient(circle at 30% 30%, #c084fc 0%, #7e22ce 58%, #2e1065 100%);
+      border: 3px solid #f3e8ff;
       animation: hubPulse 2.2s infinite ease-in-out;
       transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, border-color 0.3s ease;
       z-index: 20;
@@ -150,17 +152,17 @@
 
     .center-hub-btn.hub-spinning {
       animation: none;
-      background: radial-gradient(circle at 30% 30%, #00f0ff 0%, #7c3aed 65%, #1e1b4b 100%);
-      box-shadow: 0 0 34px rgba(0, 240, 255, 0.9);
+      background: radial-gradient(circle at 30% 30%, #e9d5ff 0%, #9333ea 65%, #1e1b4b 100%);
+      box-shadow: 0 0 38px rgba(192, 132, 252, 0.95);
       cursor: wait;
     }
 
     .center-hub-btn.hub-locked {
       animation: none;
-      background: radial-gradient(circle at 30% 30%, #4c0519 0%, #27091b 65%, #0f0714 100%);
-      border-color: rgba(244, 63, 94, 0.75);
-      box-shadow: 0 0 26px rgba(244, 63, 94, 0.45), inset 0 0 14px rgba(244, 63, 94, 0.35);
-      cursor: not-allowed;
+      background: radial-gradient(circle at 30% 30%, #27103d 0%, #140721 65%, #07030d 100%);
+      border-color: rgba(168, 85, 247, 0.65);
+      box-shadow: 0 0 28px rgba(126, 34, 206, 0.55), inset 0 0 16px rgba(168, 85, 247, 0.35);
+      cursor: pointer;
     }
 
     @keyframes shockwaveExpand {
@@ -170,7 +172,7 @@
         border-width: 6px;
       }
       100% {
-        transform: translate(-50%, -50%) scale(1.85);
+        transform: translate(-50%, -50%) scale(1.9);
         opacity: 0;
         border-width: 1px;
       }
@@ -183,8 +185,8 @@
       width: 240px;
       height: 240px;
       border-radius: 9999px;
-      border: 4px solid #ff00cc;
-      box-shadow: 0 0 35px #ff00cc, inset 0 0 25px #00f0ff;
+      border: 4px solid #a855f7;
+      box-shadow: 0 0 38px #9333ea, inset 0 0 25px #e9d5ff;
       pointer-events: none;
       opacity: 0;
       z-index: 15;
@@ -203,44 +205,59 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-pink-600 selection:text-white">
+<body class="antialiased selection:bg-purple-600 selection:text-white">
 
-  <!-- ==================== 1. INTRO SCREEN ==================== -->
-  <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-5 bg-[#06040c] transition-opacity duration-500">
+  <!-- ==================== 1. INTRO & WELCOME SCREEN ==================== -->
+  <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-5 bg-[#040208] transition-opacity duration-500">
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full bg-fuchsia-600/20 blur-[105px]"></div>
-      <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#ff00cc 1px, transparent 1px); background-size: 26px 26px;"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-purple-700/25 blur-[115px]"></div>
+      <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#a855f7 1px, transparent 1px); background-size: 26px 26px;"></div>
     </div>
 
     <div class="relative z-10 flex flex-col items-center max-w-sm w-full text-center">
       <div class="relative mb-5">
-        <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full p-1.5 bg-gradient-to-tr from-fuchsia-600 via-pink-500 to-cyan-400 logo-halo">
+        <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full p-1.5 bg-gradient-to-tr from-purple-900 via-purple-500 to-violet-300 logo-halo">
           <img
             src="https://raw.githubusercontent.com/miniappprem/image/9aff663b0134f66242ee95068993101b27301a18/36EA1082-1FF2-4835-9EFB-C620AB95B1A7.jpeg"
             alt="LAGAMEBOY VIP"
-            onerror="this.onerror=null; this.src='https://placehold.co/400x400/120822/ff00cc?text=LAGAMEBOY+VIP';"
+            onerror="this.onerror=null; this.src='https://placehold.co/400x400/0d061a/a855f7?text=LAGAMEBOY+VIP';"
             class="w-full h-full object-cover rounded-full border-2 border-black"
           />
         </div>
-        <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[10px] font-extrabold tracking-widest uppercase bg-black/95 border border-pink-500/80 text-pink-400 shadow-lg whitespace-nowrap">
+        <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[10px] font-extrabold tracking-widest uppercase bg-black/95 border border-purple-500/80 text-purple-300 shadow-lg whitespace-nowrap">
           ROUE OFFICIELLE 3D
         </span>
       </div>
 
       <h1 class="font-display text-3xl sm:text-4xl font-black tracking-wider uppercase mb-1.5">
-        <span class="chrome-text">LAGAMEBOY</span> <span class="neon-pink-text">VIP</span>
+        <span class="chrome-text">LAGAMEBOY</span> <span class="neon-violet-text">VIP</span>
       </h1>
-      <p class="text-slate-300 text-xs sm:text-sm max-w-xs mb-5 leading-relaxed">
-        1 tour exclusif par jour. Lance la roue et remporte des cadeaux VIP réservés aux membres du canal.
-      </p>
+
+      <!-- Carte de Bienvenue Telegram -->
+      <div id="intro-welcome-card" class="w-full max-w-xs mb-4 p-3 rounded-2xl glass-card border border-purple-500/35 flex items-center gap-3 text-left">
+        <img
+          id="intro-user-avatar"
+          src="https://placehold.co/100x100/1a0b2e/c084fc?text=VIP"
+          alt="Avatar"
+          class="w-11 h-11 rounded-full object-cover border-2 border-purple-400 shrink-0"
+        />
+        <div class="min-w-0 flex-1">
+          <div id="intro-welcome-title" class="text-xs font-extrabold text-white truncate">
+            Bienvenue sur LAGAMEBOY VIP !
+          </div>
+          <div id="intro-welcome-sub" class="text-[11px] text-purple-300 truncate">
+            Connexion à votre profil Telegram...
+          </div>
+        </div>
+      </div>
 
       <div class="w-full max-w-xs mb-5">
         <div class="flex justify-between text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-wider">
           <span id="intro-status-text">Préparation Arène 3D...</span>
-          <span id="intro-percent" class="text-pink-400">0%</span>
+          <span id="intro-percent" class="text-purple-400">0%</span>
         </div>
-        <div class="w-full h-2 rounded-full bg-slate-900 border border-pink-500/35 overflow-hidden p-0.5">
-          <div id="intro-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-fuchsia-600 via-pink-500 to-cyan-400 transition-all duration-150"></div>
+        <div class="w-full h-2 rounded-full bg-black border border-purple-500/40 overflow-hidden p-0.5">
+          <div id="intro-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-purple-800 via-purple-500 to-violet-300 transition-all duration-150"></div>
         </div>
       </div>
 
@@ -248,14 +265,14 @@
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
           <polygon points="5 3 19 12 5 21 5 3"></polygon>
         </svg>
-        <span>ENTRER & JOUER</span>
+        <span>ACCÉDER À LA ROUE</span>
       </button>
 
-      <a href="https://t.me/lagameboyvip" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-sky-400 transition-colors">
-        <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="currentColor">
+      <a href="https://t.me/nocazeshop" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-purple-300 transition-colors">
+        <svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="currentColor">
           <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
         </svg>
-        <span>Canal Telegram @lagameboyvip</span>
+        <span>Contacter Gameboy (@nocazeshop)</span>
       </a>
     </div>
   </div>
@@ -264,44 +281,47 @@
   <div id="app-shell" class="w-full h-[100dvh] flex flex-col overflow-hidden" style="padding-top: var(--safe-top); padding-bottom: var(--safe-bottom);">
 
     <!-- ZONE HAUTE -->
-    <header class="flex-shrink-0 z-30 glass-panel border-b border-pink-500/30">
+    <header class="flex-shrink-0 z-30 glass-panel border-b border-purple-500/30">
       <div class="max-w-4xl mx-auto px-3 py-2 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <div class="w-9 h-9 rounded-full p-0.5 bg-gradient-to-tr from-pink-500 to-purple-600 shrink-0">
+          <div class="w-9 h-9 rounded-full p-0.5 bg-gradient-to-tr from-purple-700 to-violet-400 shrink-0">
             <img
               src="https://raw.githubusercontent.com/miniappprem/image/9aff663b0134f66242ee95068993101b27301a18/36EA1082-1FF2-4835-9EFB-C620AB95B1A7.jpeg"
               alt="VIP"
-              onerror="this.onerror=null; this.src='https://placehold.co/80x80/120822/ff00cc?text=VIP';"
+              onerror="this.onerror=null; this.src='https://placehold.co/80x80/0d061a/a855f7?text=VIP';"
               class="w-full h-full object-cover rounded-full"
             />
           </div>
           <div class="truncate">
             <div class="font-display font-black text-sm sm:text-base leading-none tracking-wide truncate">
-              <span class="chrome-text">LAGAMEBOY</span> <span class="neon-pink-text">VIP</span>
+              <span class="chrome-text">LAGAMEBOY</span> <span class="neon-violet-text">VIP</span>
             </div>
             <div class="text-[10px] text-slate-400 font-semibold mt-0.5 flex items-center gap-1.5">
               <span id="sync-badge" class="inline-flex items-center gap-1 text-emerald-400">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> En ligne
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live
               </span>
               <span>•</span>
-              <span id="today-date-badge">Aujourd'hui</span>
+              <span id="header-user-pseudo" class="text-purple-300 font-bold truncate">@MembreVIP</span>
             </div>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <a
-            href="https://t.me/lagameboyvip"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-300 text-xs font-extrabold transition"
+          <!-- Bouton Profil Telegram -->
+          <button
+            id="open-profile-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full glass-card hover:bg-purple-500/20 border border-purple-500/40 text-xs font-extrabold text-purple-200 transition cursor-pointer"
+            title="Mon Profil VIP"
           >
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-            </svg>
-            <span class="hidden sm:inline">@lagameboyvip</span>
-            <span class="sm:hidden">VIP</span>
-          </a>
+            <img
+              id="header-avatar-img"
+              src="https://placehold.co/64x64/1a0b2e/c084fc?text=VIP"
+              alt="Profil"
+              class="w-6 h-6 rounded-full object-cover border border-purple-400"
+            />
+            <span>Profil</span>
+          </button>
 
           <button
             id="sound-toggle-btn"
@@ -309,7 +329,7 @@
             class="p-2 rounded-xl glass-card hover:bg-white/10 text-slate-200 transition cursor-pointer"
             title="Activer / Couper le son"
           >
-            <svg id="sound-icon-on" class="w-4 h-4 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg id="sound-icon-on" class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
@@ -324,7 +344,7 @@
           <button
             id="open-admin-btn"
             type="button"
-            class="p-2 rounded-xl glass-card hover:bg-pink-500/20 border border-pink-500/35 text-pink-300 transition cursor-pointer"
+            class="p-2 rounded-xl glass-card hover:bg-purple-500/25 border border-purple-500/40 text-purple-300 transition cursor-pointer"
             title="Accès Administrateur"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -336,15 +356,15 @@
       </div>
 
       <!-- Bannière Gagnants de la semaine -->
-      <div class="bg-gradient-to-r from-fuchsia-950/90 via-purple-950/90 to-fuchsia-950/90 border-t border-pink-500/20 px-3 py-1.5">
+      <div class="bg-gradient-to-r from-[#130724] via-[#220c3d] to-[#130724] border-t border-purple-500/25 px-3 py-1.5">
         <div class="max-w-4xl mx-auto flex items-center gap-2">
           <div class="flex items-center gap-1.5 shrink-0">
             <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
             </span>
-            <span class="font-display text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-pink-200">
-              GAGNANTS SEMAINE :
+            <span class="font-display text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-purple-200">
+              GAGNANTS :
             </span>
           </div>
 
@@ -355,124 +375,231 @@
       </div>
     </header>
 
-    <!-- ZONE CENTRALE (ROUE 3D GROS PLAN + BOUTON CENTRAL) -->
+    <!-- ZONE CENTRALE (ROUE 3D + BOUTON CENTRAL) -->
     <main id="wheel-stage" class="flex-1 min-h-0 relative w-full flex items-center justify-center overflow-hidden">
-      <div id="three-mount" class="w-full h-full"></div>
+      <div id="three-mount" class="w-full h-full cursor-pointer"></div>
       <div id="wheel-shockwave" class="launch-shockwave"></div>
 
-      <div id="stage-lock-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-rose-950/90 border border-rose-500/60 text-rose-200 text-[11px] font-bold shadow-lg flex items-center gap-2 whitespace-nowrap">
-        <svg class="w-3.5 h-3.5 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+      <!-- Badge État en haut de la roue -->
+      <div id="stage-status-banner" class="absolute top-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-[#120722]/90 border border-purple-500/55 text-purple-200 text-[11px] font-bold shadow-lg flex items-center gap-2 whitespace-nowrap cursor-pointer">
+        <svg id="stage-status-icon" class="w-3.5 h-3.5 text-purple-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
-        <span id="stage-lock-text">Tour du jour déjà effectué</span>
+        <span id="stage-status-text">Roue bloquée • 0 tour disponible</span>
       </div>
 
+      <!-- Bouton central 3D -->
       <button
         id="center-hub-btn"
         type="button"
-        class="center-hub-btn cursor-pointer"
-        title="Lancer la Roue 3D"
+        class="center-hub-btn hub-locked cursor-pointer"
+        title="Roue LAGAMEBOY VIP"
       >
-        <svg id="hub-lock-icon" class="w-5 h-5 text-rose-400 mb-0.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <svg id="hub-lock-icon" class="w-5 h-5 text-purple-300 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
         <span id="hub-main-label" class="font-display font-black text-xs sm:text-sm tracking-wider uppercase text-white leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
-          LANCER
+          BLOQUÉE
         </span>
-        <span id="hub-sub-label" class="text-[9px] font-extrabold tracking-widest uppercase text-pink-100/90 mt-0.5 leading-none">
-          1 TOUR / JOUR
+        <span id="hub-sub-label" class="text-[9px] font-extrabold tracking-widest uppercase text-purple-200/90 mt-0.5 leading-none">
+          DÉBLOQUER
         </span>
       </button>
     </main>
 
-    <!-- ZONE BASSE -->
-    <footer class="flex-shrink-0 z-30 glass-panel border-t border-pink-500/30 px-3 py-2.5 sm:py-3">
+    <!-- ZONE BASSE (STATUT UTILISATEUR + ACTION) -->
+    <footer class="flex-shrink-0 z-30 glass-panel border-t border-purple-500/30 px-3 py-2.5 sm:py-3">
       <div class="max-w-lg mx-auto">
-        <div id="footer-active-view" class="flex flex-col gap-1.5">
-          <div class="flex items-center gap-2">
-            <div class="relative flex-1">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-pink-400 font-extrabold text-sm">@</span>
-              <input
-                type="text"
-                id="player-pseudo-input"
-                placeholder="ton_pseudo_telegram"
-                maxlength="32"
-                autocomplete="off"
-                class="w-full pl-8 pr-3 py-2.5 rounded-xl bg-black/70 border border-pink-500/40 focus:border-pink-400 focus:outline-none text-white font-semibold text-sm placeholder:text-slate-500 transition"
-              />
+        <!-- Vue lorsque l'utilisateur a des tours autorisés -->
+        <div id="footer-unlocked-view" class="hidden flex-col gap-2">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img id="footer-user-avatar" src="https://placehold.co/64x64/1a0b2e/c084fc?text=VIP" alt="Avatar" class="w-9 h-9 rounded-full object-cover border border-purple-400 shrink-0" />
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-white truncate">
+                  Bienvenue <span id="footer-user-name" class="text-purple-300">@Membre</span>
+                </div>
+                <div class="text-[11px] text-emerald-400 font-bold flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span id="footer-spins-count">1 tour disponible</span>
+                </div>
+              </div>
             </div>
             <button
               id="footer-spin-trigger"
               type="button"
-              class="btn-vip px-4 py-2.5 rounded-xl font-display font-extrabold text-xs uppercase tracking-wider text-white shrink-0 cursor-pointer"
+              class="btn-vip px-5 py-2.5 rounded-xl font-display font-black text-xs uppercase tracking-wider text-white shrink-0 cursor-pointer"
             >
-              JOUER
+              LANCER LA ROUE
             </button>
-          </div>
-          <div class="flex items-center justify-between text-[11px] px-1">
-            <span id="daily-status-text" class="text-emerald-400 font-bold flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              1 essai gratuit disponible aujourd'hui
-            </span>
-            <span class="text-slate-400 font-medium">Reset à 00h00</span>
           </div>
         </div>
 
-        <div id="footer-locked-view" class="hidden rounded-2xl bg-rose-950/45 border border-rose-500/40 px-3.5 py-2.5">
-          <div class="flex items-center justify-between gap-2">
+        <!-- Vue lorsque la roue est bloquée (par défaut) -->
+        <div id="footer-locked-view" class="rounded-2xl bg-[#130824]/90 border border-purple-500/40 px-3.5 py-2.5">
+          <div class="flex items-center justify-between gap-2.5">
             <div class="min-w-0">
-              <div class="text-xs font-extrabold text-rose-300 flex items-center gap-1.5 truncate">
-                <svg class="w-3.5 h-3.5 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <div class="text-xs font-extrabold text-purple-200 flex items-center gap-1.5 truncate">
+                <svg class="w-3.5 h-3.5 text-purple-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                <span id="locked-summary-title" class="truncate">Tu as déjà joué aujourd'hui</span>
+                <span class="truncate">Roue bloquée pour <span id="locked-user-pseudo" class="text-white">@Membre</span></span>
               </div>
-              <div id="locked-summary-result" class="text-[11px] text-slate-300 truncate mt-0.5">
-                Résultat : —
-              </div>
-            </div>
-            <div class="text-right shrink-0 pl-2 border-l border-rose-500/25">
-              <div class="text-[9px] uppercase tracking-wider text-slate-400 font-bold">Prochain tour</div>
-              <div id="midnight-countdown" class="font-display text-xs sm:text-sm font-black text-pink-400">
-                00:00:00
+              <div class="text-[11px] text-slate-300 truncate mt-0.5">
+                Pour débloquer la roue, contacter <strong class="text-purple-300">Gameboy</strong>
               </div>
             </div>
+            <a
+              href="https://t.me/nocazeshop"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-vip px-3.5 py-2 rounded-xl font-display font-extrabold text-[11px] uppercase tracking-wider text-white shrink-0 inline-flex items-center gap-1.5"
+            >
+              <span>DÉBLOQUER</span>
+            </a>
           </div>
         </div>
       </div>
     </footer>
   </div>
 
-  <!-- ==================== QUICK PSEUDO MODAL ==================== -->
-  <div id="quick-pseudo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="glass-panel max-w-sm w-full rounded-3xl p-6 text-center border border-pink-500/50">
-      <div class="w-12 h-12 rounded-2xl bg-pink-500/20 border border-pink-500/40 flex items-center justify-center text-pink-400 mx-auto mb-3">
+  <!-- ==================== MODALE ROUE BLOQUÉE (CLIC SUR LA ROUE) ==================== -->
+  <div id="locked-wheel-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-panel max-w-sm w-full rounded-3xl p-6 text-center border-2 border-purple-500/60 relative overflow-hidden">
+      <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-56 bg-purple-600/30 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative mx-auto w-16 h-16 rounded-2xl bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-purple-300 mb-4 shadow-lg shadow-purple-900/50">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+
+      <h3 class="font-display text-xl font-black uppercase tracking-wide chrome-text mb-2">
+        ROUE BLOQUÉE
+      </h3>
+      <p class="text-sm text-slate-200 leading-relaxed mb-5">
+        Pour débloquer la roue, contacter <strong class="text-purple-300">Gameboy</strong> sur Telegram afin d'activer vos tours VIP.
+      </p>
+
+      <div class="p-3 rounded-2xl bg-black/60 border border-purple-500/30 mb-5 text-xs text-slate-300">
+        Compte enregistré : <strong id="modal-locked-pseudo" class="text-purple-300">@MembreVIP</strong>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <a
+          href="https://t.me/nocazeshop"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-vip w-full py-3.5 px-5 rounded-2xl font-display font-black text-xs sm:text-sm uppercase tracking-wider text-white flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>CONTACTER GAMEBOY (@NOCAZESHOP)</span>
+        </a>
+        <button id="close-locked-modal-btn" type="button" class="w-full py-2.5 rounded-2xl glass-card hover:bg-white/10 text-xs font-bold uppercase tracking-wider text-slate-300 transition cursor-pointer">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE PROFIL UTILISATEUR ==================== -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 border border-purple-500/50 max-h-[88dvh] overflow-y-auto relative">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-purple-500/20">
+        <h3 class="font-display text-base font-black uppercase tracking-wider text-white">Mon Profil VIP</h3>
+        <button id="close-profile-btn" type="button" class="p-2 rounded-xl glass-card hover:bg-white/10 text-slate-300 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Identité Telegram -->
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-purple-700 via-purple-400 to-violet-200 mb-3 shadow-lg shadow-purple-900/60">
+          <img
+            id="profile-modal-avatar"
+            src="https://placehold.co/150x150/1a0b2e/c084fc?text=VIP"
+            alt="Photo Telegram"
+            class="w-full h-full rounded-full object-cover border-2 border-black"
+          />
+        </div>
+        <div id="profile-modal-fullname" class="font-display text-lg font-black text-white">
+          Membre VIP
+        </div>
+        <div id="profile-modal-username" class="text-xs font-bold text-purple-300 mt-0.5">
+          @MembreVIP
+        </div>
+        <div id="profile-modal-tgid" class="text-[10px] text-slate-400 mt-1">
+          ID Telegram : —
+        </div>
+      </div>
+
+      <!-- Statistiques -->
+      <div class="grid grid-cols-2 gap-2.5 mb-5">
+        <div class="glass-card p-3 rounded-2xl text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Tours Disponibles</div>
+          <div id="profile-modal-spins" class="font-display text-2xl font-black neon-violet-text mt-1">0</div>
+        </div>
+        <div class="glass-card p-3 rounded-2xl text-center">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Statut Roue</div>
+          <div id="profile-modal-status" class="text-xs font-extrabold text-rose-400 mt-2">BLOQUÉE</div>
+        </div>
+      </div>
+
+      <!-- Bouton Déblocage -->
+      <a
+        href="https://t.me/nocazeshop"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-vip w-full py-3 px-4 rounded-2xl font-display font-extrabold text-xs uppercase tracking-wider text-white flex items-center justify-center gap-2 mb-5"
+      >
+        <span>CONTACTER GAMEBOY (@NOCAZESHOP)</span>
+      </a>
+
+      <!-- Historique Personnel -->
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-wider text-purple-200 mb-2">
+          Mes derniers tirages
+        </div>
+        <div id="profile-history-list" class="space-y-2 max-h-40 overflow-y-auto pr-1">
+          <p class="text-xs text-slate-400 italic">Aucun tirage effectué pour le moment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FALLBACK PSEUDO MODAL (SI HORS TELEGRAM) ==================== -->
+  <div id="quick-pseudo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-panel max-w-sm w-full rounded-3xl p-6 text-center border border-purple-500/50">
+      <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300 mx-auto mb-3">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
           <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
         </svg>
       </div>
-      <h3 class="font-display text-lg font-black uppercase text-white mb-1">Ton Pseudo Telegram</h3>
-      <p class="text-xs text-slate-400 mb-4">Indique ton @pseudo pour enregistrer ton unique lancer du jour.</p>
+      <h3 class="font-display text-lg font-black uppercase text-white mb-1">Ton @Pseudo Telegram</h3>
+      <p class="text-xs text-slate-400 mb-4">Entre ton @pseudo Telegram pour enregistrer ton profil VIP.</p>
       <form id="quick-pseudo-form" class="space-y-3">
         <div class="relative">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-pink-400 font-extrabold text-base">@</span>
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400 font-extrabold text-base">@</span>
           <input
             type="text"
             id="modal-pseudo-input"
             placeholder="ton_pseudo_telegram"
             maxlength="32"
             required
-            class="w-full pl-9 pr-4 py-3 rounded-2xl bg-black/75 border border-pink-500/45 focus:border-pink-400 focus:outline-none text-white font-semibold text-sm"
+            class="w-full pl-9 pr-4 py-3 rounded-2xl bg-black/75 border border-purple-500/45 focus:border-purple-400 focus:outline-none text-white font-semibold text-sm"
           />
         </div>
         <button type="submit" class="btn-vip w-full py-3.5 rounded-2xl font-display font-black text-xs sm:text-sm uppercase tracking-wider text-white cursor-pointer">
-          LANCER MON TOUR DU JOUR
-        </button>
-        <button type="button" id="cancel-quick-pseudo-btn" class="w-full py-1.5 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
-          Annuler
+          ENREGISTRER MON PROFIL
         </button>
       </form>
     </div>
@@ -480,10 +607,10 @@
 
   <!-- ==================== RESULT MODAL ==================== -->
   <div id="result-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-    <div class="glass-panel max-w-md w-full rounded-3xl p-6 text-center relative overflow-hidden border-2 border-pink-500/60">
-      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-60 h-60 bg-pink-600/25 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 text-center relative overflow-hidden border-2 border-purple-500/60">
+      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-60 h-60 bg-purple-600/30 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div id="result-icon-badge" class="relative mx-auto w-[72px] h-[72px] rounded-full flex items-center justify-center mb-4 bg-gradient-to-tr from-pink-600 to-purple-600 shadow-lg shadow-pink-500/40">
+      <div id="result-icon-badge" class="relative mx-auto w-[72px] h-[72px] rounded-full flex items-center justify-center mb-4 bg-gradient-to-tr from-purple-700 to-violet-500 shadow-lg shadow-purple-500/40">
         <svg id="result-win-svg" class="w-9 h-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
           <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
@@ -503,11 +630,11 @@
         FÉLICITATIONS !
       </h3>
       <p id="result-subtitle" class="text-xs sm:text-sm text-slate-300 mb-4">
-        Tu as remporté un lot officiel LAGAMEBOY VIP :
+        Résultat officiel LAGAMEBOY VIP :
       </p>
 
-      <div class="p-4 rounded-2xl bg-black/65 border border-pink-500/40 mb-5">
-        <div id="result-prize-label" class="font-display text-xl font-black neon-pink-text">
+      <div class="p-4 rounded-2xl bg-black/65 border border-purple-500/40 mb-5">
+        <div id="result-prize-label" class="font-display text-xl font-black neon-violet-text">
           ACCÈS VIP 1 MOIS
         </div>
         <div id="result-winner-meta" class="text-xs text-slate-400 mt-1">
@@ -516,11 +643,8 @@
       </div>
 
       <div class="flex flex-col gap-2.5">
-        <a href="https://t.me/lagameboyvip" target="_blank" rel="noopener noreferrer" class="btn-vip w-full py-3.5 px-5 rounded-2xl font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider text-white flex items-center justify-center gap-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-          </svg>
-          <span>ALLER SUR @LAGAMEBOYVIP</span>
+        <a href="https://t.me/nocazeshop" target="_blank" rel="noopener noreferrer" class="btn-vip w-full py-3.5 px-5 rounded-2xl font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider text-white flex items-center justify-center gap-2">
+          <span>CONTACTER GAMEBOY (@NOCAZESHOP)</span>
         </a>
         <button id="close-result-btn" type="button" class="w-full py-3 rounded-2xl glass-card hover:bg-white/10 text-xs font-bold uppercase tracking-wider text-slate-300 transition cursor-pointer">
           Fermer
@@ -529,19 +653,19 @@
     </div>
   </div>
 
-  <!-- ==================== SECURE ADMIN MODAL (PIN 2004 + PAVÉ TACTILE) ==================== -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md">
-    <div class="glass-panel max-w-3xl w-full rounded-3xl p-5 sm:p-6 border border-pink-500/45 max-h-[90dvh] overflow-y-auto">
+  <!-- ==================== SECURE ADMIN MODAL (PIN 2004) ==================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/88 backdrop-blur-md">
+    <div class="glass-panel max-w-4xl w-full rounded-3xl p-5 sm:p-6 border border-purple-500/50 max-h-[90dvh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-white/10">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-pink-500/20 border border-pink-500/40 flex items-center justify-center text-pink-400">
+          <div class="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             </svg>
           </div>
           <div>
             <h2 class="font-display text-base sm:text-lg font-black uppercase text-white">Administration VIP</h2>
-            <p class="text-[11px] text-slate-400">Gestion des cadeaux, gagnants programmés & quota secret</p>
+            <p class="text-[11px] text-slate-400">Déblocage des tours, contrôle Gagnant/Perdant & cases de la roue</p>
           </div>
         </div>
         <button id="close-admin-btn" type="button" class="p-2 rounded-xl glass-card hover:bg-white/10 text-slate-300 cursor-pointer">
@@ -554,7 +678,7 @@
 
       <!-- STEP A: ADMIN LOGIN WITH KEYPAD -->
       <div id="admin-login-view" class="max-w-xs mx-auto py-2 text-center">
-        <div class="w-11 h-11 rounded-2xl bg-pink-500/15 border border-pink-500/40 flex items-center justify-center text-pink-400 mx-auto mb-2.5">
+        <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-500/40 flex items-center justify-center text-purple-300 mx-auto mb-2.5">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -571,23 +695,22 @@
             maxlength="8"
             autocomplete="off"
             placeholder="••••"
-            class="w-full px-4 py-3 rounded-2xl bg-black/75 border border-pink-500/45 focus:border-pink-400 focus:outline-none text-center font-display text-2xl font-black tracking-[0.55em] text-white placeholder:text-slate-600"
+            class="w-full px-4 py-3 rounded-2xl bg-black/75 border border-purple-500/45 focus:border-purple-400 focus:outline-none text-center font-display text-2xl font-black tracking-[0.55em] text-white placeholder:text-slate-600"
           />
 
-          <!-- Pavé numérique tactile -->
           <div class="grid grid-cols-3 gap-2 pt-1">
-            <button type="button" data-pin-digit="1" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-pink-500/20 font-display font-bold text-base text-white cursor-pointer">1</button>
-            <button type="button" data-pin-digit="2" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-pink-500/20 font-display font-bold text-base text-white cursor-pointer">2</button>
-            <button type="button" data-pin-digit="3" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-pink-500/20 font-display font-bold text-base text-white cursor-pointer">3</button>
-            <button type="button" data-pin-digit="4" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-pink-500/20 font-display font-bold text-base text-white cursor-pointer">4</button>
-            <button type="button" data-pin-digit="5" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-pink-500/20 font-display font-bold text-base text-white cursor-pointer">5</button>
-            <button type="button" data-pin-digit="6" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-pink-500/20 font-display font-bold text-base text-white cursor-pointer">6</button>
-            <button type="button" data-pin-digit="7" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-pink-500/20 font-display font-bold text-base text-white cursor-pointer">7</button>
-            <button type="button" data-pin-digit="8" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-pink-500/20 font-display font-bold text-base text-white cursor-pointer">8</button>
-            <button type="button" data-pin-digit="9" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-pink-500/20 font-display font-bold text-base text-white cursor-pointer">9</button>
+            <button type="button" data-pin-digit="1" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-purple-500/25 font-display font-bold text-base text-white cursor-pointer">1</button>
+            <button type="button" data-pin-digit="2" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-purple-500/25 font-display font-bold text-base text-white cursor-pointer">2</button>
+            <button type="button" data-pin-digit="3" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-purple-500/25 font-display font-bold text-base text-white cursor-pointer">3</button>
+            <button type="button" data-pin-digit="4" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-purple-500/25 font-display font-bold text-base text-white cursor-pointer">4</button>
+            <button type="button" data-pin-digit="5" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-purple-500/25 font-display font-bold text-base text-white cursor-pointer">5</button>
+            <button type="button" data-pin-digit="6" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-purple-500/25 font-display font-bold text-base text-white cursor-pointer">6</button>
+            <button type="button" data-pin-digit="7" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-purple-500/25 font-display font-bold text-base text-white cursor-pointer">7</button>
+            <button type="button" data-pin-digit="8" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-purple-500/25 font-display font-bold text-base text-white cursor-pointer">8</button>
+            <button type="button" data-pin-digit="9" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-purple-500/25 font-display font-bold text-base text-white cursor-pointer">9</button>
             <button type="button" id="pin-clear-btn" class="py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 font-bold text-xs uppercase text-rose-300 cursor-pointer">Effacer</button>
-            <button type="button" data-pin-digit="0" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-pink-500/20 font-display font-bold text-base text-white cursor-pointer">0</button>
-            <button type="submit" class="py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 font-bold text-xs uppercase text-white cursor-pointer">OK</button>
+            <button type="button" data-pin-digit="0" class="pin-pad-btn py-2.5 rounded-xl glass-card hover:bg-purple-500/25 font-display font-bold text-base text-white cursor-pointer">0</button>
+            <button type="submit" class="py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-xs uppercase text-white cursor-pointer">OK</button>
           </div>
 
           <p id="admin-login-error" class="text-xs text-rose-400 font-semibold min-h-[16px]"></p>
@@ -597,54 +720,57 @@
       <!-- STEP B: ADMIN DASHBOARD -->
       <div id="admin-dashboard-view" class="hidden space-y-5">
         <div class="flex flex-wrap gap-1.5 border-b border-white/10 pb-3">
-          <button type="button" data-admin-tab="tab-prizes" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white cursor-pointer">
-            Cadeaux & Quota
+          <button type="button" data-admin-tab="tab-members" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white cursor-pointer">
+            Membres & Tours (<span id="admin-users-count">0</span>)
           </button>
-          <button type="button" data-admin-tab="tab-scheduled" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold glass-card text-slate-300 hover:text-white cursor-pointer">
-            Gagnants Programmés
+          <button type="button" data-admin-tab="tab-prizes" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold glass-card text-slate-300 hover:text-white cursor-pointer">
+            Cases de la Roue
           </button>
           <button type="button" data-admin-tab="tab-winners" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold glass-card text-slate-300 hover:text-white cursor-pointer">
-            Gagnants Semaine
+            Gagnants Affichés
           </button>
           <button type="button" data-admin-tab="tab-security" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold glass-card text-slate-300 hover:text-white cursor-pointer">
             Sécurité
           </button>
         </div>
 
-        <!-- TAB 1: CADEAUX & QUOTA SECRET -->
-        <div id="tab-prizes" class="admin-tab-content space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="glass-card p-3.5 rounded-2xl">
-              <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1.5">
-                Plafond secret gagnants / semaine (2 à 5)
-              </label>
-              <div class="flex gap-2">
-                <select id="admin-quota-select" class="flex-1 px-3 py-2 rounded-xl bg-black/75 border border-pink-500/40 text-white font-bold text-xs">
-                  <option value="2">2 gagnants max / semaine</option>
-                  <option value="3" selected>3 gagnants max / semaine</option>
-                  <option value="4">4 gagnants max / semaine</option>
-                  <option value="5">5 gagnants max / semaine</option>
-                </select>
-                <button type="button" id="save-quota-btn" class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white cursor-pointer">
-                  OK
-                </button>
-              </div>
-              <p class="text-[10px] text-slate-400 mt-1.5">
-                Invisible côté joueur. Bloque automatiquement les gains dès que le quota est atteint.
-              </p>
-            </div>
-
-            <div class="glass-card p-3.5 rounded-2xl flex flex-col justify-between">
-              <div>
-                <div class="text-[11px] font-bold uppercase text-slate-300 mb-1">Test & Déblocage Appareil</div>
-                <p class="text-[10px] text-slate-400">Réinitialise le blocage "1 tour/jour" sur cet appareil pour tester la roue.</p>
-              </div>
-              <button type="button" id="admin-unlock-device-btn" class="mt-2 w-full py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold cursor-pointer">
-                Débloquer mon essai du jour
-              </button>
-            </div>
+        <!-- TAB 1: GESTION DES MEMBRES ENREGISTRÉS (TOURS + GAGNANT/PERDANT) -->
+        <div id="tab-members" class="admin-tab-content space-y-4">
+          <div class="p-3 rounded-2xl bg-purple-500/15 border border-purple-500/35 text-xs text-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>
+              Par défaut, la roue est <strong>bloquée (0 tour)</strong>. Attribuez des tours et définissez si le membre est <strong>Gagnant</strong> ou <strong>Perdant</strong>.
+            </span>
           </div>
 
+          <!-- Recherche ou ajout manuel d'un @pseudo -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input
+              type="text"
+              id="admin-search-user"
+              placeholder="Rechercher un @pseudo..."
+              class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-black/75 border border-purple-500/35 text-xs text-white focus:outline-none focus:border-purple-400"
+            />
+            <form id="admin-add-user-form" class="flex gap-1.5">
+              <input
+                type="text"
+                id="admin-new-user-pseudo"
+                placeholder="+ @pseudo"
+                required
+                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/75 border border-white/15 text-xs text-white"
+              />
+              <button type="submit" class="px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-bold text-white shrink-0 cursor-pointer">
+                Ajouter
+              </button>
+            </form>
+          </div>
+
+          <div id="admin-users-list" class="space-y-2.5 max-h-[52dvh] overflow-y-auto pr-1">
+            <p class="text-xs text-slate-400 italic">Aucun membre enregistré pour le moment.</p>
+          </div>
+        </div>
+
+        <!-- TAB 2: CASES DE LA ROUE -->
+        <div id="tab-prizes" class="admin-tab-content hidden space-y-4">
           <form id="slice-editor-form" class="grid grid-cols-1 sm:grid-cols-5 gap-2 glass-card p-3.5 rounded-2xl">
             <input type="hidden" id="edit-slice-id" value="" />
             <input type="text" id="slice-label-input" required maxlength="20" placeholder="Nom case (ex: 50€ VIP)" class="sm:col-span-2 px-3 py-2 rounded-xl bg-black/75 border border-white/15 text-xs text-white" />
@@ -652,34 +778,16 @@
               <option value="WIN">Gagnant (LOT)</option>
               <option value="LOSE">Perdant (PERDU)</option>
             </select>
-            <input type="color" id="slice-color-input" value="#ff00cc" class="w-full h-9 rounded-xl bg-black/75 border border-white/15 p-1 cursor-pointer" />
+            <input type="color" id="slice-color-input" value="#9333ea" class="w-full h-9 rounded-xl bg-black/75 border border-white/15 p-1 cursor-pointer" />
             <button type="submit" id="slice-submit-btn" class="btn-vip py-2 px-3 rounded-xl font-bold text-xs uppercase text-white cursor-pointer">
               + Ajouter
             </button>
           </form>
 
-          <div id="admin-slices-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+          <div id="admin-slices-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- TAB 2: GAGNANTS PROGRAMMÉS PAR JOUR -->
-        <div id="tab-scheduled" class="admin-tab-content hidden space-y-4">
-          <div class="p-3 rounded-2xl bg-pink-500/10 border border-pink-500/30 text-xs text-pink-200">
-            Programmez un <strong>@pseudo</strong> pour une date précise : lors de son tour unique ce jour-là, il remportera automatiquement le lot sélectionné.
-          </div>
-
-          <form id="add-scheduled-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2 glass-card p-3.5 rounded-2xl">
-            <input type="text" id="sched-pseudo-input" required placeholder="@pseudo_telegram" class="px-3 py-2 rounded-xl bg-black/75 border border-white/15 text-xs text-white" />
-            <input type="date" id="sched-date-input" required class="px-3 py-2 rounded-xl bg-black/75 border border-white/15 text-xs text-white" />
-            <select id="sched-prize-select" class="px-3 py-2 rounded-xl bg-black/75 border border-white/15 text-xs text-white"></select>
-            <button type="submit" class="btn-vip py-2 px-3 rounded-xl font-bold text-xs uppercase text-white cursor-pointer">
-              + Programmer
-            </button>
-          </form>
-
-          <div id="admin-scheduled-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
-        </div>
-
-        <!-- TAB 3: GAGNANTS DE LA SEMAINE -->
+        <!-- TAB 3: GAGNANTS AFFICHÉS DANS LA BANNIÈRE -->
         <div id="tab-winners" class="admin-tab-content hidden space-y-4">
           <form id="manual-winner-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2 glass-card p-3.5 rounded-2xl">
             <input type="text" id="manual-winner-pseudo" required placeholder="@pseudo_gagnant" class="px-3 py-2 rounded-xl bg-black/75 border border-white/15 text-xs text-white" />
@@ -691,9 +799,9 @@
           </form>
 
           <div class="flex items-center justify-between">
-            <span id="admin-week-counter-label" class="text-xs font-bold text-slate-300">Gagnants enregistrés : 0 / 3</span>
+            <span id="admin-week-counter-label" class="text-xs font-bold text-slate-300">Gagnants enregistrés : 0</span>
             <button type="button" id="reset-week-winners-btn" class="px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold hover:bg-rose-500/30 cursor-pointer">
-              Vider la semaine
+              Vider la liste
             </button>
           </div>
 
@@ -706,7 +814,7 @@
             <label class="block text-xs font-bold text-white">Changer le Code PIN Admin</label>
             <div class="flex gap-2">
               <input type="text" id="new-pin-input" placeholder="Nouveau code PIN (min 4 car.)" class="flex-1 px-3 py-2 rounded-xl bg-black/75 border border-white/15 text-xs text-white" />
-              <button type="button" id="save-pin-btn" class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white cursor-pointer">
+              <button type="button" id="save-pin-btn" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-bold text-white cursor-pointer">
                 Enregistrer
               </button>
             </div>
@@ -723,7 +831,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast-box" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl glass-panel border border-pink-500/60 text-xs font-bold text-white shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap">
+  <div id="toast-box" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl glass-panel border border-purple-500/65 text-xs font-bold text-white shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 max-w-[90vw] text-center">
     Message
   </div>
 
@@ -734,6 +842,7 @@
       getFirestore,
       doc,
       setDoc,
+      getDoc,
       updateDoc,
       collection,
       addDoc,
@@ -766,10 +875,7 @@
     // ==================== HELPERS ====================
     function getTodayKey() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     function getISOWeekId(date = new Date()) {
@@ -794,6 +900,11 @@
       return clean ? `@${clean}` : '@MembreVIP';
     }
 
+    function getAvatarFallback(label) {
+      const initials = encodeURIComponent(String(label || 'VIP').replace(/^@/, '').slice(0, 2).toUpperCase());
+      return `https://placehold.co/150x150/1a0b2e/c084fc?text=${initials}`;
+    }
+
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -803,11 +914,10 @@
     }
 
     const LS_KEYS = {
-      CONFIG: 'lgb_vip_config_v4',
-      WINNERS: 'lgb_vip_winners_v4',
-      SCHEDULED: 'lgb_vip_scheduled_v4',
-      DAILY_PLAYS: 'lgb_vip_daily_plays_v4',
-      SAVED_PSEUDO: 'lgb_vip_saved_pseudo'
+      CONFIG: 'lgb_vip_violet_config_v1',
+      WINNERS: 'lgb_vip_violet_winners_v1',
+      USERS: 'lgb_vip_violet_users_v1',
+      CURRENT_USER_ID: 'lgb_vip_current_user_id_v1'
     };
 
     function readLS(key, fallback) {
@@ -882,8 +992,8 @@
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = 'square';
-        osc.frequency.setValueAtTime(150, now);
-        osc.frequency.setValueAtTime(110, now + 0.1);
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.setValueAtTime(105, now + 0.1);
         gain.gain.setValueAtTime(0.12, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
         osc.connect(gain);
@@ -933,30 +1043,26 @@
 
     // ==================== STATE ====================
     const DEFAULT_SLICES = [
-      { id: 's1', label: 'ACCÈS VIP 1 MOIS', type: 'WIN', color: '#ff00cc' },
-      { id: 's2', label: 'PERDU', type: 'LOSE', color: '#171129' },
-      { id: 's3', label: '50€ BONUS VIP', type: 'WIN', color: '#9d00ff' },
-      { id: 's4', label: 'RETENTE DEMAIN', type: 'LOSE', color: '#211838' },
-      { id: 's5', label: 'TICKET GOLD VIP', type: 'WIN', color: '#e11d48' },
-      { id: 's6', label: 'PERDU', type: 'LOSE', color: '#140f24' },
-      { id: 's7', label: '100€ CASH VIP', type: 'WIN', color: '#c026d3' },
-      { id: 's8', label: 'PAS DE CHANCE', type: 'LOSE', color: '#1d1533' }
+      { id: 's1', label: 'ACCÈS VIP 1 MOIS', type: 'WIN', color: '#9333ea' },
+      { id: 's2', label: 'PERDU', type: 'LOSE', color: '#0d0717' },
+      { id: 's3', label: '50€ BONUS VIP', type: 'WIN', color: '#7e22ce' },
+      { id: 's4', label: 'PAS DE CHANCE', type: 'LOSE', color: '#140b24' },
+      { id: 's5', label: 'TICKET GOLD VIP', type: 'WIN', color: '#a855f7' },
+      { id: 's6', label: 'PERDU', type: 'LOSE', color: '#0b0614' },
+      { id: 's7', label: '100€ CASH VIP', type: 'WIN', color: '#6b21a8' },
+      { id: 's8', label: 'RETENTE BIENTÔT', type: 'LOSE', color: '#170c29' }
     ];
 
     const savedConfig = readLS(LS_KEYS.CONFIG, {});
     const state = {
       weekId: getISOWeekId(),
-      todayKey: getTodayKey(),
-      weeklyQuota: Math.min(5, Math.max(2, Number(savedConfig.weeklyQuota || 3))),
       adminPin: String(savedConfig.adminPin || '2004'),
       pinExplicitlyChanged: Boolean(savedConfig.pinExplicitlyChanged),
       slices: Array.isArray(savedConfig.slices) && savedConfig.slices.length >= 2 ? savedConfig.slices : [...DEFAULT_SLICES],
-      weeklyWinners: readLS(LS_KEYS.WINNERS, []).filter((w) => w.weekId === getISOWeekId()),
-      scheduledWinners: readLS(LS_KEYS.SCHEDULED, []),
-      dailyPlays: readLS(LS_KEYS.DAILY_PLAYS, {}),
+      weeklyWinners: readLS(LS_KEYS.WINNERS, []),
+      usersMap: readLS(LS_KEYS.USERS, {}),
+      currentUserId: localStorage.getItem(LS_KEYS.CURRENT_USER_ID) || null,
       isSpinning: false,
-      isDailyLocked: false,
-      lockedPlayInfo: null,
       isAdminAuthenticated: false
     };
 
@@ -971,100 +1077,200 @@
       toastTimeout = setTimeout(() => {
         box.classList.remove('opacity-100');
         box.classList.add('opacity-0');
-      }, 3000);
+      }, 3400);
     }
 
-    // ==================== DAILY LOCK (1 TOUR PAR JOUR) ====================
-    function getDeviceLockKey(dateStr = getTodayKey()) {
-      return `lagameboy_daily_lock_${dateStr}`;
+    function getCurrentUser() {
+      if (!state.currentUserId) return null;
+      return state.usersMap[state.currentUserId] || null;
     }
 
-    function evaluateDailyLock(pseudoInput = '') {
-      const today = getTodayKey();
-      state.todayKey = today;
-
-      const deviceLockRaw = localStorage.getItem(getDeviceLockKey(today));
-      if (deviceLockRaw) {
+    // ==================== TELEGRAM AUTO-REGISTRATION ====================
+    async function initTelegramUser() {
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
         try {
-          const parsed = JSON.parse(deviceLockRaw);
-          state.isDailyLocked = true;
-          state.lockedPlayInfo = parsed;
-          return parsed;
-        } catch (e) {
-          const fallback = { pseudo: '@JoueurVIP', prize: 'Essai utilisé', isWin: false, date: today };
-          state.isDailyLocked = true;
-          state.lockedPlayInfo = fallback;
-          return fallback;
+          tg.ready();
+          tg.expand();
+          if (tg.setHeaderColor) tg.setHeaderColor('#040208');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#040208');
+        } catch (e) {}
+      }
+
+      const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+
+      if (tgUser) {
+        const cleanUsername = tgUser.username
+          ? normalizePseudo(tgUser.username)
+          : `tg_${tgUser.id}`;
+        const displayUsername = tgUser.username
+          ? `@${tgUser.username.replace(/^@+/, '')}`
+          : `@${[tgUser.first_name, tgUser.last_name].filter(Boolean).join('_') || `user_${tgUser.id}`}`;
+        const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || displayUsername;
+        const photoUrl = tgUser.photo_url || getAvatarFallback(displayUsername);
+
+        await registerOrSyncUser({
+          userId: cleanUsername,
+          telegramId: String(tgUser.id),
+          username: displayUsername,
+          fullName: fullName,
+          photoUrl: photoUrl
+        });
+      } else if (state.currentUserId && state.usersMap[state.currentUserId]) {
+        const existing = state.usersMap[state.currentUserId];
+        updateWelcomeAndProfileUI(existing);
+      } else {
+        // Hors Telegram : afficher la modale rapide pour enregistrer le @pseudo
+        const qModal = document.getElementById('quick-pseudo-modal');
+        qModal.classList.remove('hidden');
+        qModal.classList.add('flex');
+      }
+    }
+
+    async function registerOrSyncUser({ userId, telegramId = 'Web', username, fullName, photoUrl }) {
+      const normId = normalizePseudo(userId);
+      state.currentUserId = normId;
+      localStorage.setItem(LS_KEYS.CURRENT_USER_ID, normId);
+
+      const localExisting = state.usersMap[normId] || {};
+      let remoteData = null;
+
+      if (db) {
+        try {
+          const userRef = doc(db, 'vip_users', normId);
+          const snap = await getDoc(userRef);
+          if (snap.exists()) {
+            remoteData = snap.data();
+          }
+        } catch (e) {}
+      }
+
+      const baseRecord = remoteData || localExisting;
+      const userProfile = {
+        userId: normId,
+        telegramId: telegramId || baseRecord.telegramId || 'Web',
+        username: formatDisplayPseudo(username || normId),
+        fullName: fullName || baseRecord.fullName || formatDisplayPseudo(username || normId),
+        photoUrl: photoUrl || baseRecord.photoUrl || getAvatarFallback(username || normId),
+        spinsRemaining: typeof baseRecord.spinsRemaining === 'number' ? baseRecord.spinsRemaining : 0, // BLOQUÉ PAR DÉFAUT (0 tour)
+        forcedOutcome: baseRecord.forcedOutcome || 'RANDOM', // 'RANDOM' | 'WIN' | 'LOSE'
+        forcedPrizeId: baseRecord.forcedPrizeId || '',
+        history: Array.isArray(baseRecord.history) ? baseRecord.history : [],
+        lastSeen: new Date().toISOString()
+      };
+
+      state.usersMap[normId] = userProfile;
+      writeLS(LS_KEYS.USERS, state.usersMap);
+      updateWelcomeAndProfileUI(userProfile);
+
+      if (db) {
+        try {
+          await setDoc(doc(db, 'vip_users', normId), {
+            ...userProfile,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+        } catch (e) {}
+      }
+
+      showToast(`Bienvenue ${userProfile.username} sur LAGAMEBOY VIP !`);
+    }
+
+    function updateWelcomeAndProfileUI(user) {
+      if (!user) return;
+      const avatar = user.photoUrl || getAvatarFallback(user.username);
+
+      // Intro Welcome Card
+      const introAvatar = document.getElementById('intro-user-avatar');
+      const introTitle = document.getElementById('intro-welcome-title');
+      const introSub = document.getElementById('intro-welcome-sub');
+      if (introAvatar) introAvatar.src = avatar;
+      if (introTitle) introTitle.textContent = `Bienvenue ${user.username} !`;
+      if (introSub) {
+        introSub.textContent = user.spinsRemaining > 0
+          ? `${user.spinsRemaining} tour(s) disponible(s) sur votre compte`
+          : 'Profil enregistré • Roue actuellement bloquée';
+      }
+
+      // Header
+      const headerPseudo = document.getElementById('header-user-pseudo');
+      const headerAvatar = document.getElementById('header-avatar-img');
+      if (headerPseudo) headerPseudo.textContent = user.username;
+      if (headerAvatar) headerAvatar.src = avatar;
+
+      // Footer
+      const footerAvatar = document.getElementById('footer-user-avatar');
+      const footerName = document.getElementById('footer-user-name');
+      const footerSpins = document.getElementById('footer-spins-count');
+      const lockedPseudo = document.getElementById('locked-user-pseudo');
+      const modalLockedPseudo = document.getElementById('modal-locked-pseudo');
+
+      if (footerAvatar) footerAvatar.src = avatar;
+      if (footerName) footerName.textContent = user.username;
+      if (footerSpins) footerSpins.textContent = `${user.spinsRemaining} tour${user.spinsRemaining > 1 ? 's' : ''} disponible${user.spinsRemaining > 1 ? 's' : ''}`;
+      if (lockedPseudo) lockedPseudo.textContent = user.username;
+      if (modalLockedPseudo) modalLockedPseudo.textContent = user.username;
+
+      // Modale Profil
+      const pAvatar = document.getElementById('profile-modal-avatar');
+      const pFullname = document.getElementById('profile-modal-fullname');
+      const pUsername = document.getElementById('profile-modal-username');
+      const pTgId = document.getElementById('profile-modal-tgid');
+      const pSpins = document.getElementById('profile-modal-spins');
+      const pStatus = document.getElementById('profile-modal-status');
+      const pHistory = document.getElementById('profile-history-list');
+
+      if (pAvatar) pAvatar.src = avatar;
+      if (pFullname) pFullname.textContent = user.fullName || user.username;
+      if (pUsername) pUsername.textContent = user.username;
+      if (pTgId) pTgId.textContent = `ID Telegram : ${user.telegramId || 'Vérifié'}`;
+      if (pSpins) pSpins.textContent = String(user.spinsRemaining || 0);
+
+      if (pStatus) {
+        if (user.spinsRemaining > 0) {
+          pStatus.textContent = 'DÉBLOQUÉE';
+          pStatus.className = 'text-xs font-extrabold text-emerald-400 mt-2';
+        } else {
+          pStatus.textContent = 'BLOQUÉE';
+          pStatus.className = 'text-xs font-extrabold text-rose-400 mt-2';
         }
       }
 
-      const clean = normalizePseudo(pseudoInput || document.getElementById('player-pseudo-input')?.value || '');
-      if (clean) {
-        const playKey = `${today}_${clean}`;
-        if (state.dailyPlays[playKey]) {
-          const record = state.dailyPlays[playKey];
-          localStorage.setItem(getDeviceLockKey(today), JSON.stringify(record));
-          state.isDailyLocked = true;
-          state.lockedPlayInfo = record;
-          return record;
-        }
+      if (pHistory) {
+        const hist = Array.isArray(user.history) ? user.history : [];
+        pHistory.innerHTML = hist.length === 0
+          ? `<p class="text-xs text-slate-400 italic">Aucun tirage effectué pour le moment.</p>`
+          : hist.slice().reverse().map((h) => `
+              <div class="flex items-center justify-between p-2.5 rounded-xl glass-card text-xs">
+                <span class="font-bold ${h.isWin ? 'text-emerald-300' : 'text-slate-300'}">${escapeHtml(h.prize)}</span>
+                <span class="text-[10px] text-slate-400">${escapeHtml(h.date || '')}</span>
+              </div>
+            `).join('');
       }
 
-      state.isDailyLocked = false;
-      state.lockedPlayInfo = null;
-      return null;
+      updateWheelLockVisualState();
     }
 
-    async function checkFirestoreDailyPlay(cleanPseudo) {
-      if (!cleanPseudo || !db) return null;
-      const today = getTodayKey();
-      const playKey = `${today}_${cleanPseudo}`;
-      if (state.dailyPlays[playKey]) return state.dailyPlays[playKey];
-
-      try {
-        const q = query(
-          collection(db, 'daily_plays'),
-          where('date', '==', today),
-          where('pseudoNormalized', '==', cleanPseudo)
-        );
-        const snap = await getDocs(q);
-        if (!snap.empty) {
-          const data = snap.docs[0].data();
-          state.dailyPlays[playKey] = data;
-          writeLS(LS_KEYS.DAILY_PLAYS, state.dailyPlays);
-          localStorage.setItem(getDeviceLockKey(today), JSON.stringify(data));
-          return data;
-        }
-      } catch (e) {}
-      return null;
+    // ==================== LOCK VISUAL STATE ====================
+    function isWheelLockedForCurrentUser() {
+      const user = getCurrentUser();
+      if (!user) return true;
+      return (Number(user.spinsRemaining) || 0) <= 0;
     }
 
-    function registerDailyPlayLock(record) {
-      const today = getTodayKey();
-      const clean = normalizePseudo(record.pseudo);
-      const playKey = `${today}_${clean}`;
+    function updateWheelLockVisualState() {
+      const user = getCurrentUser();
+      const locked = isWheelLockedForCurrentUser();
 
-      state.dailyPlays[playKey] = record;
-      writeLS(LS_KEYS.DAILY_PLAYS, state.dailyPlays);
-      localStorage.setItem(getDeviceLockKey(today), JSON.stringify(record));
-      localStorage.setItem(LS_KEYS.SAVED_PSEUDO, record.pseudo);
-
-      state.isDailyLocked = true;
-      state.lockedPlayInfo = record;
-      updateLockVisualState();
-    }
-
-    function updateLockVisualState() {
       const hubBtn = document.getElementById('center-hub-btn');
       const hubLockIcon = document.getElementById('hub-lock-icon');
       const hubMain = document.getElementById('hub-main-label');
       const hubSub = document.getElementById('hub-sub-label');
-      const stageBanner = document.getElementById('stage-lock-banner');
-      const stageBannerText = document.getElementById('stage-lock-text');
-      const footerActive = document.getElementById('footer-active-view');
+
+      const stageBanner = document.getElementById('stage-status-banner');
+      const stageText = document.getElementById('stage-status-text');
+
+      const footerUnlocked = document.getElementById('footer-unlocked-view');
       const footerLocked = document.getElementById('footer-locked-view');
-      const lockedTitle = document.getElementById('locked-summary-title');
-      const lockedResult = document.getElementById('locked-summary-result');
 
       if (!hubBtn) return;
 
@@ -1079,68 +1285,53 @@
 
       hubBtn.classList.remove('hub-spinning');
 
-      if (state.isDailyLocked && state.lockedPlayInfo) {
+      if (locked) {
         hubBtn.classList.add('hub-locked');
         hubLockIcon.classList.remove('hidden');
-        hubMain.textContent = 'BLOQUÉ';
-        hubSub.textContent = 'DEMAIN 00H';
+        hubMain.textContent = 'BLOQUÉE';
+        hubSub.textContent = 'DÉBLOQUER';
 
-        stageBanner.classList.remove('hidden');
-        stageBannerText.textContent = `Tour du jour effectué (${state.lockedPlayInfo.pseudo})`;
+        stageBanner.className = 'absolute top-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-[#140724]/95 border border-purple-500/60 text-purple-200 text-[11px] font-bold shadow-lg flex items-center gap-2 whitespace-nowrap cursor-pointer';
+        stageText.textContent = 'Roue bloquée • Contacter Gameboy';
 
-        footerActive.classList.add('hidden');
+        footerUnlocked.classList.add('hidden');
+        footerUnlocked.classList.remove('flex');
         footerLocked.classList.remove('hidden');
 
-        lockedTitle.textContent = `${state.lockedPlayInfo.pseudo} — Tour du jour utilisé`;
-        lockedResult.textContent = state.lockedPlayInfo.isWin
-          ? `Gagné aujourd'hui : ${state.lockedPlayInfo.prize}`
-          : `Résultat du jour : ${state.lockedPlayInfo.prize}`;
-
         if (rimMeshRef && rimMeshRef.material) {
-          rimMeshRef.material.color.setHex(0xf43f5e);
-          rimMeshRef.material.emissive.setHex(0x881337);
+          rimMeshRef.material.color.setHex(0x6b21a8);
+          rimMeshRef.material.emissive.setHex(0x3b0764);
         }
       } else {
+        const spins = Number(user.spinsRemaining) || 0;
         hubBtn.classList.remove('hub-locked');
         hubLockIcon.classList.add('hidden');
         hubMain.textContent = 'LANCER';
-        hubSub.textContent = '1 TOUR / JOUR';
+        hubSub.textContent = `${spins} TOUR${spins > 1 ? 'S' : ''}`;
 
-        stageBanner.classList.add('hidden');
-        footerActive.classList.remove('hidden');
+        stageBanner.className = 'absolute top-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-400/60 text-emerald-200 text-[11px] font-bold shadow-lg flex items-center gap-2 whitespace-nowrap';
+        stageText.textContent = `Roue débloquée • ${spins} tour${spins > 1 ? 's' : ''} actif${spins > 1 ? 's' : ''}`;
+
         footerLocked.classList.add('hidden');
+        footerUnlocked.classList.remove('hidden');
+        footerUnlocked.classList.add('flex');
 
         if (rimMeshRef && rimMeshRef.material) {
-          rimMeshRef.material.color.setHex(0xff00cc);
-          rimMeshRef.material.emissive.setHex(0x99007a);
+          rimMeshRef.material.color.setHex(0xa855f7);
+          rimMeshRef.material.emissive.setHex(0x7e22ce);
         }
       }
     }
 
-    function startMidnightCountdownTicker() {
-      setInterval(() => {
-        const currentToday = getTodayKey();
-        if (currentToday !== state.todayKey) {
-          state.todayKey = currentToday;
-          state.weekId = getISOWeekId();
-          evaluateDailyLock();
-          updateLockVisualState();
-          renderUI();
-        }
-
-        const now = new Date();
-        const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-        const diff = Math.max(0, midnight - now);
-        const hrs = String(Math.floor(diff / 3600000)).padStart(2, '0');
-        const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-        const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-        const el = document.getElementById('midnight-countdown');
-        if (el) el.textContent = `${hrs}:${mins}:${secs}`;
-      }, 1000);
+    function openLockedWheelModal() {
+      sfx.playLockedBuzz();
+      const modal = document.getElementById('locked-wheel-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    // ==================== THREE.JS 3D WHEEL ENGINE ====================
-    let scene, camera, renderer, wheelGroup, pointerGroup, confettiSystem, sparkSystem, rimMeshRef, launchLight;
+    // ==================== THREE.JS 3D WHEEL ENGINE (NOIR & VIOLET AMÉLIORÉ) ====================
+    let scene, camera, renderer, wheelGroup, pointerGroup, confettiSystem, sparkSystem, rimMeshRef, outerRingRef, launchLight;
     let currentWheelAngle = 0;
     let startWheelAngle = 0;
     let targetWheelAngle = 0;
@@ -1154,9 +1345,10 @@
     let camYaw = 0;
     let camPitch = 0.14;
     let isDragging = false;
+    let dragMoved = false;
     let prevX = 0;
     let prevY = 0;
-    const BASE_CAM_DIST = 7.4;
+    const BASE_CAM_DIST = 7.3;
 
     function createWheelTexture(slices) {
       const size = 1024;
@@ -1166,7 +1358,7 @@
       const ctx = canvas.getContext('2d');
       const cx = size / 2;
       const cy = size / 2;
-      const radius = size / 2 - 16;
+      const radius = size / 2 - 18;
 
       ctx.clearRect(0, 0, size, size);
       const count = slices.length;
@@ -1184,19 +1376,19 @@
 
         const grad = ctx.createRadialGradient(cx, cy, 45, cx, cy, radius);
         if (slice.type === 'WIN') {
-          grad.addColorStop(0, '#3b0764');
-          grad.addColorStop(0.58, slice.color || '#ff00cc');
-          grad.addColorStop(1, '#fdf2f8');
+          grad.addColorStop(0, '#2e1065');
+          grad.addColorStop(0.55, slice.color || '#9333ea');
+          grad.addColorStop(1, '#f3e8ff');
         } else {
-          grad.addColorStop(0, '#090712');
-          grad.addColorStop(0.7, slice.color || '#18122b');
-          grad.addColorStop(1, '#2a2047');
+          grad.addColorStop(0, '#040208');
+          grad.addColorStop(0.7, slice.color || '#120822');
+          grad.addColorStop(1, '#241042');
         }
         ctx.fillStyle = grad;
         ctx.fill();
 
         ctx.lineWidth = 4;
-        ctx.strokeStyle = slice.type === 'WIN' ? '#ffffff' : 'rgba(255, 0, 204, 0.45)';
+        ctx.strokeStyle = slice.type === 'WIN' ? '#e9d5ff' : 'rgba(168, 85, 247, 0.45)';
         ctx.stroke();
 
         const midAngle = startAngle + arc / 2;
@@ -1207,16 +1399,16 @@
         ctx.textBaseline = 'middle';
         ctx.font = slice.type === 'WIN' ? '900 28px Orbitron, sans-serif' : '700 24px "Plus Jakarta Sans", sans-serif';
         ctx.fillStyle = slice.type === 'WIN' ? '#ffffff' : '#cbd5e1';
-        ctx.shadowColor = 'rgba(0,0,0,0.92)';
-        ctx.shadowBlur = 8;
+        ctx.shadowColor = 'rgba(0,0,0,0.95)';
+        ctx.shadowBlur = 10;
 
         const label = String(slice.label || '').toUpperCase().slice(0, 20);
-        ctx.fillText(label, radius - 42, 0);
+        ctx.fillText(label, radius - 46, 0);
 
         if (slice.type === 'WIN') {
           ctx.beginPath();
-          ctx.arc(radius - 22, 0, 7, 0, Math.PI * 2);
-          ctx.fillStyle = '#fde047';
+          ctx.arc(radius - 24, 0, 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#e9d5ff';
           ctx.fill();
         }
         ctx.restore();
@@ -1225,7 +1417,7 @@
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
       ctx.lineWidth = 14;
-      ctx.strokeStyle = '#ff00cc';
+      ctx.strokeStyle = '#a855f7';
       ctx.stroke();
 
       return new THREE.CanvasTexture(canvas);
@@ -1240,48 +1432,64 @@
       const faceTex = createWheelTexture(state.slices);
       faceTex.anisotropy = 8;
 
-      const sideMat = new THREE.MeshStandardMaterial({ color: 0x1a102e, metalness: 0.85, roughness: 0.22 });
-      const frontMat = new THREE.MeshStandardMaterial({ map: faceTex, metalness: 0.16, roughness: 0.32 });
-      const backMat = new THREE.MeshStandardMaterial({ color: 0x0d091a, metalness: 0.7, roughness: 0.3 });
+      const sideMat = new THREE.MeshStandardMaterial({ color: 0x130724, metalness: 0.9, roughness: 0.2 });
+      const frontMat = new THREE.MeshStandardMaterial({ map: faceTex, metalness: 0.18, roughness: 0.28 });
+      const backMat = new THREE.MeshStandardMaterial({ color: 0x07030f, metalness: 0.8, roughness: 0.25 });
 
-      const wheelGeo = new THREE.CylinderGeometry(3.2, 3.2, 0.48, 64);
+      const wheelGeo = new THREE.CylinderGeometry(3.2, 3.2, 0.52, 72);
       wheelGeo.rotateX(Math.PI / 2);
       wheelGroup.add(new THREE.Mesh(wheelGeo, [sideMat, frontMat, backMat]));
 
-      const rimGeo = new THREE.TorusGeometry(3.24, 0.14, 24, 72);
+      // Couronne néon violette principale
+      const rimGeo = new THREE.TorusGeometry(3.24, 0.13, 24, 80);
       const rimMat = new THREE.MeshStandardMaterial({
-        color: state.isDailyLocked ? 0xf43f5e : 0xff00cc,
-        emissive: state.isDailyLocked ? 0x881337 : 0x99007a,
-        emissiveIntensity: 0.65,
-        metalness: 0.8,
-        roughness: 0.18
+        color: isWheelLockedForCurrentUser() ? 0x6b21a8 : 0xa855f7,
+        emissive: isWheelLockedForCurrentUser() ? 0x3b0764 : 0x7e22ce,
+        emissiveIntensity: 0.75,
+        metalness: 0.85,
+        roughness: 0.16
       });
       rimMeshRef = new THREE.Mesh(rimGeo, rimMat);
-      rimMeshRef.position.z = 0.16;
+      rimMeshRef.position.z = 0.18;
       wheelGroup.add(rimMeshRef);
 
+      // Deuxième anneau extérieur noir chromé
+      const outerGeo = new THREE.TorusGeometry(3.38, 0.06, 20, 80);
+      const outerMat = new THREE.MeshStandardMaterial({
+        color: 0x1e1035,
+        emissive: 0x581c87,
+        emissiveIntensity: 0.4,
+        metalness: 0.95,
+        roughness: 0.12
+      });
+      outerRingRef = new THREE.Mesh(outerGeo, outerMat);
+      outerRingRef.position.z = 0.08;
+      wheelGroup.add(outerRingRef);
+
+      // Clous lumineux violets/blancs
       const count = state.slices.length;
       const arc = (Math.PI * 2) / count;
       const pegGeo = new THREE.SphereGeometry(0.085, 16, 16);
       const pegMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        emissive: 0xff66e0,
-        emissiveIntensity: 0.45,
+        color: 0xf3e8ff,
+        emissive: 0xa855f7,
+        emissiveIntensity: 0.65,
         metalness: 0.95,
         roughness: 0.1
       });
       for (let i = 0; i < count; i++) {
         const angle = Math.PI / 2 - arc / 2 + i * arc;
         const peg = new THREE.Mesh(pegGeo, pegMat);
-        peg.position.set(Math.cos(angle) * 3.04, Math.sin(angle) * 3.04, 0.28);
+        peg.position.set(Math.cos(angle) * 3.04, Math.sin(angle) * 3.04, 0.29);
         wheelGroup.add(peg);
       }
 
-      const hubGeo = new THREE.CylinderGeometry(0.84, 0.9, 0.62, 40);
+      // Moyeu central métallique noir-violet
+      const hubGeo = new THREE.CylinderGeometry(0.86, 0.94, 0.64, 48);
       hubGeo.rotateX(Math.PI / 2);
-      const hubMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.92, roughness: 0.15 });
+      const hubMat = new THREE.MeshStandardMaterial({ color: 0x1e1035, metalness: 0.95, roughness: 0.14 });
       const hubMesh = new THREE.Mesh(hubGeo, hubMat);
-      hubMesh.position.z = 0.08;
+      hubMesh.position.z = 0.09;
       wheelGroup.add(hubMesh);
 
       wheelGroup.rotation.z = currentWheelAngle;
@@ -1306,35 +1514,35 @@
       mount.innerHTML = '';
       mount.appendChild(renderer.domElement);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+      scene.add(new THREE.AmbientLight(0xf3e8ff, 0.9));
 
-      const spot = new THREE.SpotLight(0xffffff, 1.45);
+      const spot = new THREE.SpotLight(0xffffff, 1.5);
       spot.position.set(4, 7, 10);
       scene.add(spot);
 
-      const pinkLight = new THREE.PointLight(0xff00cc, 2.3, 18);
-      pinkLight.position.set(-4, 3, 5);
-      scene.add(pinkLight);
+      const violetLight1 = new THREE.PointLight(0xa855f7, 2.6, 18);
+      violetLight1.position.set(-4, 3, 5);
+      scene.add(violetLight1);
 
-      const purpleLight = new THREE.PointLight(0x8b5cf6, 1.9, 18);
-      purpleLight.position.set(4, -3, 5);
-      scene.add(purpleLight);
+      const violetLight2 = new THREE.PointLight(0x6b21a8, 2.2, 18);
+      violetLight2.position.set(4, -3, 5);
+      scene.add(violetLight2);
 
-      launchLight = new THREE.PointLight(0x00f0ff, 0, 14);
+      launchLight = new THREE.PointLight(0xd8b4fe, 0, 14);
       launchLight.position.set(0, 0, 2.6);
       scene.add(launchLight);
 
       pointerGroup = new THREE.Group();
-      pointerGroup.position.set(0, 3.45, 0.36);
+      pointerGroup.position.set(0, 3.48, 0.38);
 
-      const coneGeo = new THREE.ConeGeometry(0.28, 0.72, 24);
+      const coneGeo = new THREE.ConeGeometry(0.28, 0.74, 24);
       coneGeo.rotateZ(Math.PI);
       coneGeo.translate(0, -0.25, 0);
       const coneMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        emissive: 0xff00cc,
-        emissiveIntensity: 0.55,
-        metalness: 0.85,
+        color: 0xf3e8ff,
+        emissive: 0x9333ea,
+        emissiveIntensity: 0.7,
+        metalness: 0.9,
         roughness: 0.15
       });
       pointerGroup.add(new THREE.Mesh(coneGeo, coneMat));
@@ -1343,16 +1551,17 @@
 
       buildWheelMesh();
 
-      const cCount = 150;
+      // Confettis Violets & Argent
+      const cCount = 160;
       const cGeo = new THREE.BufferGeometry();
       const cPos = new Float32Array(cCount * 3);
       const cCol = new Float32Array(cCount * 3);
       for (let i = 0; i < cCount; i++) {
         cPos[i * 3 + 2] = -25;
-        const pink = i % 2 === 0;
-        cCol[i * 3] = pink ? 1.0 : 0.95;
-        cCol[i * 3 + 1] = pink ? 0.0 : 0.85;
-        cCol[i * 3 + 2] = pink ? 0.8 : 0.2;
+        const violet = i % 2 === 0;
+        cCol[i * 3] = violet ? 0.68 : 0.95;
+        cCol[i * 3 + 1] = violet ? 0.33 : 0.92;
+        cCol[i * 3 + 2] = 1.0;
       }
       cGeo.setAttribute('position', new THREE.BufferAttribute(cPos, 3));
       cGeo.setAttribute('color', new THREE.BufferAttribute(cCol, 3));
@@ -1360,15 +1569,16 @@
       confettiSystem.userData = { active: false, velocities: [], life: 0 };
       scene.add(confettiSystem);
 
-      const sCount = 80;
+      // Étincelles Violettes
+      const sCount = 90;
       const sGeo = new THREE.BufferGeometry();
       const sPos = new Float32Array(sCount * 3);
       const sCol = new Float32Array(sCount * 3);
       for (let i = 0; i < sCount; i++) {
         sPos[i * 3 + 2] = -25;
-        const cyan = i % 2 === 0;
-        sCol[i * 3] = cyan ? 0.0 : 1.0;
-        sCol[i * 3 + 1] = cyan ? 0.95 : 0.15;
+        const bright = i % 2 === 0;
+        sCol[i * 3] = bright ? 0.85 : 0.58;
+        sCol[i * 3 + 1] = bright ? 0.7 : 0.2;
         sCol[i * 3 + 2] = 1.0;
       }
       sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
@@ -1377,22 +1587,46 @@
       sparkSystem.userData = { particles: Array.from({ length: sCount }, () => ({ vx: 0, vy: 0, vz: 0, life: 0 })) };
       scene.add(sparkSystem);
 
+      // Caméra interactive + clic sur la roue si bloquée
       const dom = renderer.domElement;
-      dom.addEventListener('mousedown', (e) => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
-      window.addEventListener('mouseup', () => { isDragging = false; });
+      dom.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        dragMoved = false;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+      window.addEventListener('mouseup', () => {
+        if (isDragging && !dragMoved && isWheelLockedForCurrentUser() && !state.isSpinning) {
+          openLockedWheelModal();
+        }
+        isDragging = false;
+      });
       window.addEventListener('mousemove', (e) => {
         if (!isDragging) return;
+        if (Math.abs(e.clientX - prevX) > 4 || Math.abs(e.clientY - prevY) > 4) dragMoved = true;
         camYaw = Math.max(-0.42, Math.min(0.42, camYaw + (e.clientX - prevX) * 0.005));
         camPitch = Math.max(-0.24, Math.min(0.42, camPitch + (e.clientY - prevY) * 0.005));
         prevX = e.clientX;
         prevY = e.clientY;
       });
+
       dom.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) { isDragging = true; prevX = e.touches[0].clientX; prevY = e.touches[0].clientY; }
+        if (e.touches.length === 1) {
+          isDragging = true;
+          dragMoved = false;
+          prevX = e.touches[0].clientX;
+          prevY = e.touches[0].clientY;
+        }
       }, { passive: true });
-      dom.addEventListener('touchend', () => { isDragging = false; });
+      dom.addEventListener('touchend', () => {
+        if (isDragging && !dragMoved && isWheelLockedForCurrentUser() && !state.isSpinning) {
+          openLockedWheelModal();
+        }
+        isDragging = false;
+      });
       dom.addEventListener('touchmove', (e) => {
         if (!isDragging || e.touches.length !== 1) return;
+        if (Math.abs(e.touches[0].clientX - prevX) > 5 || Math.abs(e.touches[0].clientY - prevY) > 5) dragMoved = true;
         camYaw = Math.max(-0.42, Math.min(0.42, camYaw + (e.touches[0].clientX - prevX) * 0.005));
         camPitch = Math.max(-0.24, Math.min(0.42, camPitch + (e.touches[0].clientY - prevY) * 0.005));
         prevX = e.touches[0].clientX;
@@ -1448,7 +1682,7 @@
         void ring.offsetWidth;
         ring.classList.add('active');
       }
-      launchFlash = 4.2;
+      launchFlash = 4.5;
       if (sparkSystem) {
         const pos = sparkSystem.geometry.attributes.position;
         const parts = sparkSystem.userData.particles;
@@ -1510,7 +1744,7 @@
         }
 
         if (rimMeshRef && rimMeshRef.material) {
-          rimMeshRef.material.emissiveIntensity = 0.65 + speedFactor * 1.4;
+          rimMeshRef.material.emissiveIntensity = 0.75 + speedFactor * 1.6;
         }
 
         const count = state.slices.length;
@@ -1525,7 +1759,7 @@
 
         if (t >= 1) {
           state.isSpinning = false;
-          if (rimMeshRef && rimMeshRef.material) rimMeshRef.material.emissiveIntensity = 0.65;
+          if (rimMeshRef && rimMeshRef.material) rimMeshRef.material.emissiveIntensity = 0.75;
           finishSpinSequence();
         }
       } else if (wheelGroup) {
@@ -1580,114 +1814,71 @@
       if (renderer && scene && camera) renderer.render(scene, camera);
     }
 
-    // ==================== SPIN LOGIC ====================
-    function determineSpinOutcome(rawPseudo) {
-      const cleanPseudo = normalizePseudo(rawPseudo);
-      const displayPseudo = formatDisplayPseudo(rawPseudo);
-      const today = getTodayKey();
-
-      const currentWinnersCount = state.weeklyWinners.length;
-      const quotaLeft = Math.max(0, state.weeklyQuota - currentWinnersCount);
-
+    // ==================== SPIN LOGIC (CONTRÔLÉ PAR ADMIN) ====================
+    function determineUserSpinOutcome(user) {
       const winSlices = state.slices.map((s, idx) => ({ ...s, index: idx })).filter((s) => s.type === 'WIN');
       const loseSlices = state.slices.map((s, idx) => ({ ...s, index: idx })).filter((s) => s.type !== 'WIN');
       const safeLose = loseSlices.length > 0 ? loseSlices : [{ index: 0, label: 'PERDU', type: 'LOSE' }];
 
-      const alreadyWonThisWeek = state.weeklyWinners.some((w) => normalizePseudo(w.pseudo) === cleanPseudo);
-
-      const scheduledMatch = state.scheduledWinners.find(
-        (item) => !item.claimed && normalizePseudo(item.pseudo) === cleanPseudo && item.date === today
-      );
-
+      const forced = user.forcedOutcome || 'RANDOM';
       let chosenSlice = null;
       let isWinner = false;
-      let scheduledId = null;
 
-      if (scheduledMatch && quotaLeft > 0 && !alreadyWonThisWeek && winSlices.length > 0) {
-        chosenSlice =
-          winSlices.find((s) => s.id === scheduledMatch.sliceId) ||
-          winSlices.find((s) => s.label.toLowerCase() === String(scheduledMatch.prizeLabel || '').toLowerCase()) ||
-          winSlices[0];
+      if (forced === 'WIN' && winSlices.length > 0) {
+        chosenSlice = winSlices.find((s) => s.id === user.forcedPrizeId) || winSlices[0];
         isWinner = true;
-        scheduledId = scheduledMatch.id;
-      } else if (quotaLeft > 0 && !alreadyWonThisWeek && winSlices.length > 0) {
-        if (Math.random() < 0.15) {
+      } else if (forced === 'LOSE') {
+        chosenSlice = safeLose[Math.floor(Math.random() * safeLose.length)];
+        isWinner = false;
+      } else {
+        // Mode aléatoire (20% de chance si non forcé)
+        if (winSlices.length > 0 && Math.random() < 0.20) {
           chosenSlice = winSlices[Math.floor(Math.random() * winSlices.length)];
           isWinner = true;
         } else {
           chosenSlice = safeLose[Math.floor(Math.random() * safeLose.length)];
           isWinner = false;
         }
-      } else {
-        chosenSlice = safeLose[Math.floor(Math.random() * safeLose.length)];
-        isWinner = false;
       }
 
       return {
-        cleanPseudo,
-        displayPseudo,
         sliceIndex: chosenSlice.index,
         prizeLabel: chosenSlice.label,
-        isWinner,
-        scheduledId
+        isWinner
       };
     }
 
     async function handleSpinRequest() {
       if (state.isSpinning) return;
 
-      const existingLock = evaluateDailyLock();
-      if (existingLock) {
-        sfx.playLockedBuzz();
-        updateLockVisualState();
-        showToast(`Roue bloquée : ${existingLock.pseudo} a déjà joué aujourd'hui. Reviens demain !`);
+      const user = getCurrentUser();
+      if (!user) {
+        const qModal = document.getElementById('quick-pseudo-modal');
+        qModal.classList.remove('hidden');
+        qModal.classList.add('flex');
         return;
       }
 
-      const inputEl = document.getElementById('player-pseudo-input');
-      const rawPseudo = inputEl.value.trim();
-      if (!rawPseudo || normalizePseudo(rawPseudo).length < 2) {
-        const modal = document.getElementById('quick-pseudo-modal');
-        const mInput = document.getElementById('modal-pseudo-input');
-        mInput.value = rawPseudo;
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        setTimeout(() => mInput.focus(), 50);
+      if ((Number(user.spinsRemaining) || 0) <= 0) {
+        openLockedWheelModal();
         return;
       }
 
-      const cleanPseudo = normalizePseudo(rawPseudo);
-      const displayPseudo = formatDisplayPseudo(rawPseudo);
-
-      const remotePlay = await checkFirestoreDailyPlay(cleanPseudo);
-      if (remotePlay) {
-        sfx.playLockedBuzz();
-        evaluateDailyLock(cleanPseudo);
-        updateLockVisualState();
-        showToast(`Roue bloquée : ${displayPseudo} a déjà effectué son tour du jour !`);
-        return;
-      }
-
-      const outcome = determineSpinOutcome(rawPseudo);
+      const outcome = determineUserSpinOutcome(user);
       pendingOutcome = outcome;
 
-      const dailyRecord = {
-        date: getTodayKey(),
-        weekId: state.weekId,
-        pseudo: displayPseudo,
-        pseudoNormalized: cleanPseudo,
-        prize: outcome.prizeLabel,
-        isWin: outcome.isWinner,
-        timestamp: Date.now()
-      };
-
-      registerDailyPlayLock(dailyRecord);
+      // Décrémenter 1 tour immédiatement
+      const updatedSpins = Math.max(0, Number(user.spinsRemaining) - 1);
+      user.spinsRemaining = updatedSpins;
+      state.usersMap[user.userId] = user;
+      writeLS(LS_KEYS.USERS, state.usersMap);
+      updateWelcomeAndProfileUI(user);
 
       if (db) {
         try {
-          await addDoc(collection(db, 'daily_plays'), {
-            ...dailyRecord,
-            createdAt: serverTimestamp()
+          await updateDoc(doc(db, 'vip_users', user.userId), {
+            spinsRemaining: updatedSpins,
+            updatedAt: serverTimestamp()
           });
         } catch (e) {}
       }
@@ -1709,14 +1900,35 @@
       spinStartTime = performance.now();
       lastPegIndex = -1;
       state.isSpinning = true;
-      updateLockVisualState();
+      updateWheelLockVisualState();
     }
 
     async function finishSpinSequence() {
-      updateLockVisualState();
-      if (!pendingOutcome) return;
+      updateWheelLockVisualState();
+      const user = getCurrentUser();
+      if (!pendingOutcome || !user) return;
       const outcome = pendingOutcome;
       pendingOutcome = null;
+
+      // Enregistrer dans l'historique personnel du membre
+      const histItem = {
+        prize: outcome.prizeLabel,
+        isWin: outcome.isWinner,
+        date: `${getFrenchDayName()} ${getTodayKey()}`
+      };
+      user.history = [...(Array.isArray(user.history) ? user.history : []), histItem];
+      state.usersMap[user.userId] = user;
+      writeLS(LS_KEYS.USERS, state.usersMap);
+      updateWelcomeAndProfileUI(user);
+
+      if (db) {
+        try {
+          await updateDoc(doc(db, 'vip_users', user.userId), {
+            history: user.history,
+            updatedAt: serverTimestamp()
+          });
+        } catch (e) {}
+      }
 
       if (outcome.isWinner) {
         sfx.playWin();
@@ -1724,7 +1936,7 @@
 
         const winnerEntry = {
           id: 'w_' + Date.now(),
-          pseudo: outcome.displayPseudo,
+          pseudo: user.username,
           prize: outcome.prizeLabel,
           dayName: getFrenchDayName(),
           dateStr: getTodayKey(),
@@ -1733,14 +1945,6 @@
 
         state.weeklyWinners = [...state.weeklyWinners, winnerEntry];
         writeLS(LS_KEYS.WINNERS, state.weeklyWinners);
-
-        if (outcome.scheduledId) {
-          state.scheduledWinners = state.scheduledWinners.map((s) =>
-            s.id === outcome.scheduledId ? { ...s, claimed: true } : s
-          );
-          writeLS(LS_KEYS.SCHEDULED, state.scheduledWinners);
-        }
-
         renderUI();
 
         if (db) {
@@ -1753,16 +1957,13 @@
               weekId: winnerEntry.weekId,
               createdAt: serverTimestamp()
             });
-            if (outcome.scheduledId) {
-              await updateDoc(doc(db, 'vip_scheduled', outcome.scheduledId), { claimed: true });
-            }
           } catch (e) {}
         }
 
-        openResultModal(true, outcome.prizeLabel, outcome.displayPseudo);
+        openResultModal(true, outcome.prizeLabel, user.username);
       } else {
         sfx.playLose();
-        openResultModal(false, outcome.prizeLabel, outcome.displayPseudo);
+        openResultModal(false, outcome.prizeLabel, user.username);
       }
     }
 
@@ -1779,37 +1980,34 @@
         winSvg.classList.remove('hidden');
         loseSvg.classList.add('hidden');
         title.textContent = 'INCROYABLE ! GAGNÉ !';
-        sub.textContent = 'Félicitations, tu fais partie des gagnants VIP de la semaine :';
+        sub.textContent = 'Félicitations, tu as remporté un lot officiel LAGAMEBOY VIP :';
         prizeEl.textContent = prizeLabel;
-        metaEl.textContent = `Validé pour ${displayPseudo} • Reviens demain pour un nouvel essai !`;
+        metaEl.textContent = `Validé pour ${displayPseudo} • Contacte Gameboy pour récupérer ton lot !`;
       } else {
         winSvg.classList.add('hidden');
         loseSvg.classList.remove('hidden');
-        title.textContent = 'PERDU AUJOURD’HUI !';
-        sub.textContent = 'Ton essai du jour est terminé. La roue est verrouillée jusqu’à minuit :';
+        title.textContent = 'PERDU !';
+        sub.textContent = 'Pas de chance sur ce tour. Contacte Gameboy pour obtenir un nouveau tour :';
         prizeEl.textContent = prizeLabel;
-        metaEl.textContent = `Joueur : ${displayPseudo} • Reviens demain à 00h00 !`;
+        metaEl.textContent = `Compte : ${displayPseudo}`;
       }
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    // ==================== UI RENDERING ====================
+    // ==================== UI & ADMIN RENDERING ====================
     function renderUI() {
-      const dateBadge = document.getElementById('today-date-badge');
-      if (dateBadge) dateBadge.textContent = `${getFrenchDayName()} ${getTodayKey()}`;
-
       const banner = document.getElementById('weekly-winners-banner');
       if (banner) {
         if (state.weeklyWinners.length === 0) {
-          banner.innerHTML = `<span class="text-slate-300 text-[11px] font-medium whitespace-nowrap">Aucun gagnant encore cette semaine — Tente ta chance maintenant !</span>`;
+          banner.innerHTML = `<span class="text-slate-300 text-[11px] font-medium whitespace-nowrap">Aucun gagnant encore cette semaine — Contacte Gameboy pour tenter ta chance !</span>`;
         } else {
           banner.innerHTML = state.weeklyWinners.map((w) => `
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-pink-500/20 border border-pink-500/40 shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-purple-500/20 border border-purple-500/40 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-purple-300"></span>
               <span class="font-bold text-white">${escapeHtml(w.pseudo)}</span>
-              <span class="text-pink-300 font-extrabold">→ ${escapeHtml(w.prize)}</span>
+              <span class="text-purple-300 font-extrabold">→ ${escapeHtml(w.prize)}</span>
               <span class="text-[10px] text-slate-400">(${escapeHtml(w.dayName || 'VIP')})</span>
             </div>
           `).join('');
@@ -1820,20 +2018,74 @@
     }
 
     function renderAdminDashboard() {
-      const quotaSel = document.getElementById('admin-quota-select');
-      if (quotaSel) quotaSel.value = String(state.weeklyQuota);
+      const usersArr = Object.values(state.usersMap);
+      const countBadge = document.getElementById('admin-users-count');
+      if (countBadge) countBadge.textContent = String(usersArr.length);
+
+      const searchTerm = normalizePseudo(document.getElementById('admin-search-user')?.value || '');
+      const filteredUsers = usersArr.filter((u) =>
+        !searchTerm ||
+        normalizePseudo(u.username).includes(searchTerm) ||
+        String(u.fullName || '').toLowerCase().includes(searchTerm)
+      );
+
+      const winSlices = state.slices.filter((s) => s.type === 'WIN');
+      const usersListEl = document.getElementById('admin-users-list');
+      if (usersListEl) {
+        if (filteredUsers.length === 0) {
+          usersListEl.innerHTML = `<p class="text-xs text-slate-400 italic">Aucun membre trouvé.</p>`;
+        } else {
+          usersListEl.innerHTML = filteredUsers.map((u) => {
+            const spins = Number(u.spinsRemaining) || 0;
+            const forced = u.forcedOutcome || 'RANDOM';
+            return `
+              <div class="p-3 rounded-2xl glass-card border border-purple-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="${escapeHtml(u.photoUrl || getAvatarFallback(u.username))}" alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-purple-400 shrink-0" />
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-white truncate">${escapeHtml(u.username)}</div>
+                    <div class="text-[10px] text-slate-400 truncate">${escapeHtml(u.fullName || '')} • ID: ${escapeHtml(u.telegramId || 'Web')}</div>
+                    <div class="mt-1 flex items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${spins > 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">
+                        ${spins > 0 ? `DÉBLOQUÉE (${spins} tour${spins > 1 ? 's' : ''})` : 'BLOQUÉE (0 tour)'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Contrôles Admin : Tours + Gagnant/Perdant -->
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button type="button" data-user-spin-delta="1" data-uid="${escapeHtml(u.userId)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold cursor-pointer">
+                    +1 Tour
+                  </button>
+                  <button type="button" data-user-spin-delta="3" data-uid="${escapeHtml(u.userId)}" class="px-2.5 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/40 text-purple-200 text-xs font-extrabold cursor-pointer">
+                    +3 Tours
+                  </button>
+                  <button type="button" data-user-spin-reset="${escapeHtml(u.userId)}" class="px-2.5 py-1.5 rounded-lg bg-rose-600/25 hover:bg-rose-600/45 border border-rose-400/40 text-rose-200 text-xs font-extrabold cursor-pointer">
+                    Bloquer (0)
+                  </button>
+
+                  <select data-user-outcome="${escapeHtml(u.userId)}" class="px-2.5 py-1.5 rounded-lg bg-black/80 border border-purple-500/40 text-xs font-bold text-white cursor-pointer">
+                    <option value="RANDOM" ${forced === 'RANDOM' ? 'selected' : ''}>Mode : Aléatoire</option>
+                    <option value="WIN" ${forced === 'WIN' ? 'selected' : ''}>Forcer : GAGNANT</option>
+                    <option value="LOSE" ${forced === 'LOSE' ? 'selected' : ''}>Forcer : PERDANT</option>
+                  </select>
+
+                  ${forced === 'WIN' ? `
+                    <select data-user-prize="${escapeHtml(u.userId)}" class="px-2.5 py-1.5 rounded-lg bg-purple-950/90 border border-purple-400/50 text-xs font-bold text-purple-200 cursor-pointer">
+                      ${winSlices.map((s) => `<option value="${escapeHtml(s.id)}" ${u.forcedPrizeId === s.id ? 'selected' : ''}>Lot : ${escapeHtml(s.label)}</option>`).join('')}
+                    </select>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
 
       const counterLbl = document.getElementById('admin-week-counter-label');
       if (counterLbl) {
-        counterLbl.textContent = `Gagnants enregistrés cette semaine (${state.weekId}) : ${state.weeklyWinners.length} / ${state.weeklyQuota}`;
-      }
-
-      const schedSelect = document.getElementById('sched-prize-select');
-      if (schedSelect) {
-        const winSlices = state.slices.filter((s) => s.type === 'WIN');
-        schedSelect.innerHTML = winSlices.length
-          ? winSlices.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.label)}</option>`).join('')
-          : `<option value="">Aucun lot gagnant configuré</option>`;
+        counterLbl.textContent = `Gagnants affichés : ${state.weeklyWinners.length}`;
       }
 
       const slicesList = document.getElementById('admin-slices-list');
@@ -1859,34 +2111,15 @@
         `).join('');
       }
 
-      const schedList = document.getElementById('admin-scheduled-list');
-      if (schedList) {
-        schedList.innerHTML = state.scheduledWinners.length === 0
-          ? `<p class="text-xs text-slate-400 italic">Aucun gagnant programmé.</p>`
-          : state.scheduledWinners.map((item) => `
-            <div class="flex items-center justify-between p-2.5 rounded-xl glass-card text-xs gap-2">
-              <div class="truncate">
-                <span class="font-bold text-white">${escapeHtml(item.pseudo)}</span>
-                <span class="text-pink-400 font-bold ml-1.5">${escapeHtml(item.prizeLabel)}</span>
-                <span class="text-sky-300 ml-1.5">(${escapeHtml(item.date)})</span>
-                ${item.claimed ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">GAGNÉ</span>' : ''}
-              </div>
-              <button type="button" data-del-sched="${escapeHtml(item.id)}" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 shrink-0 cursor-pointer">
-                Suppr
-              </button>
-            </div>
-          `).join('');
-      }
-
       const winnersList = document.getElementById('admin-winners-list');
       if (winnersList) {
         winnersList.innerHTML = state.weeklyWinners.length === 0
-          ? `<p class="text-xs text-slate-400 italic">Aucun gagnant enregistré cette semaine.</p>`
+          ? `<p class="text-xs text-slate-400 italic">Aucun gagnant enregistré.</p>`
           : state.weeklyWinners.map((w) => `
             <div class="flex items-center justify-between p-2.5 rounded-xl glass-card text-xs gap-2">
               <div class="truncate">
                 <span class="font-bold text-white">${escapeHtml(w.pseudo)}</span>
-                <span class="text-pink-400 font-bold ml-1.5">${escapeHtml(w.prize)}</span>
+                <span class="text-purple-300 font-bold ml-1.5">${escapeHtml(w.prize)}</span>
                 <span class="text-slate-400 ml-1.5">(${escapeHtml(w.dayName || '')})</span>
               </div>
               <button type="button" data-del-winner="${escapeHtml(w.id)}" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 shrink-0 cursor-pointer">
@@ -1897,10 +2130,9 @@
       }
     }
 
-    // ==================== PERSISTENCE ====================
+    // ==================== PERSISTENCE & FIREBASE SYNC ====================
     async function saveConfigEverywhere() {
       const payload = {
-        weeklyQuota: state.weeklyQuota,
         adminPin: state.adminPin,
         pinExplicitlyChanged: state.pinExplicitlyChanged,
         slices: state.slices
@@ -1926,17 +2158,11 @@
           return;
         }
         const data = snap.data();
-        state.weeklyQuota = Math.min(5, Math.max(2, Number(data.weeklyQuota || state.weeklyQuota)));
-
-        // Ne remplace 2004 que si un nouveau code PIN a été explicitement enregistré
         if (data.pinExplicitlyChanged && data.adminPin) {
           state.adminPin = String(data.adminPin);
           state.pinExplicitlyChanged = true;
         } else {
           state.adminPin = '2004';
-          if (data.adminPin !== '2004') {
-            saveConfigEverywhere();
-          }
         }
 
         if (Array.isArray(data.slices) && data.slices.length >= 2) {
@@ -1944,7 +2170,6 @@
           buildWheelMesh();
         }
         writeLS(LS_KEYS.CONFIG, {
-          weeklyQuota: state.weeklyQuota,
           adminPin: state.adminPin,
           pinExplicitlyChanged: state.pinExplicitlyChanged,
           slices: state.slices
@@ -1954,6 +2179,17 @@
         document.getElementById('sync-badge').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Local';
       });
 
+      // Synchronisation en temps réel de tous les membres enregistrés
+      onSnapshot(collection(db, 'vip_users'), (snap) => {
+        snap.forEach((d) => {
+          state.usersMap[d.id] = { userId: d.id, ...d.data() };
+        });
+        writeLS(LS_KEYS.USERS, state.usersMap);
+        const me = getCurrentUser();
+        if (me) updateWelcomeAndProfileUI(me);
+        renderAdminDashboard();
+      }, () => {});
+
       const wQuery = query(collection(db, 'vip_winners'), where('weekId', '==', state.weekId));
       onSnapshot(wQuery, (snap) => {
         const list = [];
@@ -1962,30 +2198,9 @@
         writeLS(LS_KEYS.WINNERS, list);
         renderUI();
       }, () => {});
-
-      onSnapshot(collection(db, 'vip_scheduled'), (snap) => {
-        const list = [];
-        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
-        state.scheduledWinners = list;
-        writeLS(LS_KEYS.SCHEDULED, list);
-        renderAdminDashboard();
-      }, () => {});
-
-      const dpQuery = query(collection(db, 'daily_plays'), where('date', '==', getTodayKey()));
-      onSnapshot(dpQuery, (snap) => {
-        snap.forEach((d) => {
-          const data = d.data();
-          if (data.date && data.pseudoNormalized) {
-            state.dailyPlays[`${data.date}_${data.pseudoNormalized}`] = data;
-          }
-        });
-        writeLS(LS_KEYS.DAILY_PLAYS, state.dailyPlays);
-        evaluateDailyLock();
-        updateLockVisualState();
-      }, () => {});
     }
 
-    // ==================== ADMIN LOGIN & KEYPAD ====================
+    // ==================== ADMIN INTERACTIONS ====================
     function updateAdminView() {
       const loginView = document.getElementById('admin-login-view');
       const dashView = document.getElementById('admin-dashboard-view');
@@ -2022,7 +2237,6 @@
       return false;
     }
 
-    // Pavé numérique tactile
     document.querySelectorAll('.pin-pad-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const digit = btn.getAttribute('data-pin-digit');
@@ -2037,8 +2251,7 @@
     });
 
     document.getElementById('pin-clear-btn').addEventListener('click', () => {
-      const pinInput = document.getElementById('admin-pass-input');
-      pinInput.value = '';
+      document.getElementById('admin-pass-input').value = '';
       document.getElementById('admin-login-error').textContent = '';
     });
 
@@ -2063,25 +2276,164 @@
       showToast('Mode Admin verrouillé');
     });
 
-    document.getElementById('save-quota-btn').addEventListener('click', async () => {
-      state.weeklyQuota = Math.min(5, Math.max(2, Number(document.getElementById('admin-quota-select').value)));
-      await saveConfigEverywhere();
+    document.getElementById('admin-search-user').addEventListener('input', () => {
       renderAdminDashboard();
-      showToast(`Plafond secret fixé à ${state.weeklyQuota} gagnants / semaine`);
     });
 
-    document.getElementById('admin-unlock-device-btn').addEventListener('click', () => {
-      const today = getTodayKey();
-      localStorage.removeItem(getDeviceLockKey(today));
-      const clean = normalizePseudo(document.getElementById('player-pseudo-input').value);
-      if (clean) {
-        delete state.dailyPlays[`${today}_${clean}`];
-        writeLS(LS_KEYS.DAILY_PLAYS, state.dailyPlays);
+    document.getElementById('admin-add-user-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const raw = document.getElementById('admin-new-user-pseudo').value.trim();
+      const norm = normalizePseudo(raw);
+      if (norm.length < 2) return;
+      document.getElementById('admin-new-user-pseudo').value = '';
+
+      if (!state.usersMap[norm]) {
+        const newU = {
+          userId: norm,
+          telegramId: 'Manuel',
+          username: formatDisplayPseudo(norm),
+          fullName: formatDisplayPseudo(norm),
+          photoUrl: getAvatarFallback(norm),
+          spinsRemaining: 0,
+          forcedOutcome: 'RANDOM',
+          forcedPrizeId: '',
+          history: []
+        };
+        state.usersMap[norm] = newU;
+        writeLS(LS_KEYS.USERS, state.usersMap);
+        renderAdminDashboard();
+        if (db) {
+          try {
+            await setDoc(doc(db, 'vip_users', norm), { ...newU, updatedAt: serverTimestamp() }, { merge: true });
+          } catch (err) {}
+        }
+        showToast(`${newU.username} ajouté à la liste`);
       }
-      state.isDailyLocked = false;
-      state.lockedPlayInfo = null;
-      updateLockVisualState();
-      showToast('Essai du jour débloqué sur cet appareil !');
+    });
+
+    // Actions Admin sur les membres (Tours + Gagnant/Perdant)
+    document.getElementById('admin-modal').addEventListener('click', async (e) => {
+      const deltaBtn = e.target.closest('[data-user-spin-delta]');
+      if (deltaBtn) {
+        const uid = deltaBtn.getAttribute('data-uid');
+        const delta = Number(deltaBtn.getAttribute('data-user-spin-delta'));
+        const targetUser = state.usersMap[uid];
+        if (targetUser) {
+          targetUser.spinsRemaining = Math.max(0, (Number(targetUser.spinsRemaining) || 0) + delta);
+          state.usersMap[uid] = targetUser;
+          writeLS(LS_KEYS.USERS, state.usersMap);
+          if (uid === state.currentUserId) updateWelcomeAndProfileUI(targetUser);
+          renderAdminDashboard();
+          showToast(`+${delta} tour(s) accordé(s) à ${targetUser.username}`);
+          if (db) {
+            try {
+              await updateDoc(doc(db, 'vip_users', uid), { spinsRemaining: targetUser.spinsRemaining, updatedAt: serverTimestamp() });
+            } catch (err) {}
+          }
+        }
+      }
+
+      const resetBtn = e.target.closest('[data-user-spin-reset]');
+      if (resetBtn) {
+        const uid = resetBtn.getAttribute('data-user-spin-reset');
+        const targetUser = state.usersMap[uid];
+        if (targetUser) {
+          targetUser.spinsRemaining = 0;
+          state.usersMap[uid] = targetUser;
+          writeLS(LS_KEYS.USERS, state.usersMap);
+          if (uid === state.currentUserId) updateWelcomeAndProfileUI(targetUser);
+          renderAdminDashboard();
+          showToast(`Roue bloquée (0 tour) pour ${targetUser.username}`);
+          if (db) {
+            try {
+              await updateDoc(doc(db, 'vip_users', uid), { spinsRemaining: 0, updatedAt: serverTimestamp() });
+            } catch (err) {}
+          }
+        }
+      }
+
+      const editIdx = e.target.getAttribute('data-edit-slice');
+      if (editIdx !== null) {
+        const s = state.slices[Number(editIdx)];
+        if (s) {
+          document.getElementById('edit-slice-id').value = s.id;
+          document.getElementById('slice-label-input').value = s.label;
+          document.getElementById('slice-type-select').value = s.type;
+          document.getElementById('slice-color-input').value = s.color;
+          document.getElementById('slice-submit-btn').textContent = 'Modifier';
+        }
+      }
+
+      const delSliceIdx = e.target.getAttribute('data-del-slice');
+      if (delSliceIdx !== null) {
+        if (state.slices.length <= 2) {
+          showToast('Minimum 2 cases requises');
+          return;
+        }
+        state.slices = state.slices.filter((_, i) => i !== Number(delSliceIdx));
+        buildWheelMesh();
+        renderAdminDashboard();
+        await saveConfigEverywhere();
+        showToast('Case supprimée');
+      }
+
+      const delWinnerId = e.target.getAttribute('data-del-winner');
+      if (delWinnerId) {
+        state.weeklyWinners = state.weeklyWinners.filter((w) => w.id !== delWinnerId);
+        writeLS(LS_KEYS.WINNERS, state.weeklyWinners);
+        renderUI();
+        showToast('Gagnant retiré');
+        if (db) {
+          try { await deleteDoc(doc(db, 'vip_winners', delWinnerId)); } catch (err) {}
+        }
+      }
+    });
+
+    document.getElementById('admin-modal').addEventListener('change', async (e) => {
+      const outcomeSel = e.target.closest('[data-user-outcome]');
+      if (outcomeSel) {
+        const uid = outcomeSel.getAttribute('data-user-outcome');
+        const val = outcomeSel.value;
+        const targetUser = state.usersMap[uid];
+        if (targetUser) {
+          targetUser.forcedOutcome = val;
+          if (val === 'WIN' && !targetUser.forcedPrizeId) {
+            const firstWin = state.slices.find((s) => s.type === 'WIN');
+            targetUser.forcedPrizeId = firstWin ? firstWin.id : '';
+          }
+          state.usersMap[uid] = targetUser;
+          writeLS(LS_KEYS.USERS, state.usersMap);
+          renderAdminDashboard();
+          showToast(`Mode ${val === 'WIN' ? 'GAGNANT' : val === 'LOSE' ? 'PERDANT' : 'ALÉATOIRE'} défini pour ${targetUser.username}`);
+          if (db) {
+            try {
+              await updateDoc(doc(db, 'vip_users', uid), {
+                forcedOutcome: targetUser.forcedOutcome,
+                forcedPrizeId: targetUser.forcedPrizeId || '',
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {}
+          }
+        }
+      }
+
+      const prizeSel = e.target.closest('[data-user-prize]');
+      if (prizeSel) {
+        const uid = prizeSel.getAttribute('data-user-prize');
+        const prizeId = prizeSel.value;
+        const targetUser = state.usersMap[uid];
+        if (targetUser) {
+          targetUser.forcedPrizeId = prizeId;
+          state.usersMap[uid] = targetUser;
+          writeLS(LS_KEYS.USERS, state.usersMap);
+          showToast(`Lot attribué à ${targetUser.username}`);
+          if (db) {
+            try {
+              await updateDoc(doc(db, 'vip_users', uid), { forcedPrizeId: prizeId, updatedAt: serverTimestamp() });
+            } catch (err) {}
+          }
+        }
+      }
     });
 
     document.getElementById('slice-editor-form').addEventListener('submit', async (e) => {
@@ -2108,49 +2460,8 @@
       await saveConfigEverywhere();
     });
 
-    document.getElementById('add-scheduled-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const rawPseudo = document.getElementById('sched-pseudo-input').value;
-      const dateVal = document.getElementById('sched-date-input').value;
-      const sliceId = document.getElementById('sched-prize-select').value;
-      const sliceObj = state.slices.find((s) => s.id === sliceId) || state.slices.find((s) => s.type === 'WIN') || state.slices[0];
-      if (!rawPseudo || !dateVal) return;
-
-      const entry = {
-        id: 'sch_' + Date.now(),
-        pseudo: formatDisplayPseudo(rawPseudo),
-        date: dateVal,
-        sliceId: sliceObj.id,
-        prizeLabel: sliceObj.label,
-        claimed: false
-      };
-
-      state.scheduledWinners = [...state.scheduledWinners, entry];
-      writeLS(LS_KEYS.SCHEDULED, state.scheduledWinners);
-      document.getElementById('sched-pseudo-input').value = '';
-      renderAdminDashboard();
-      showToast(`Gagnant ${entry.pseudo} programmé pour le ${dateVal}`);
-
-      if (db) {
-        try {
-          await addDoc(collection(db, 'vip_scheduled'), {
-            pseudo: entry.pseudo,
-            date: entry.date,
-            sliceId: entry.sliceId,
-            prizeLabel: entry.prizeLabel,
-            claimed: false,
-            createdAt: serverTimestamp()
-          });
-        } catch (err) {}
-      }
-    });
-
     document.getElementById('manual-winner-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (state.weeklyWinners.length >= state.weeklyQuota) {
-        showToast(`Plafond atteint (${state.weeklyQuota} gagnants max cette semaine)`);
-        return;
-      }
       const pseudo = formatDisplayPseudo(document.getElementById('manual-winner-pseudo').value);
       const prize = document.getElementById('manual-winner-prize').value.trim();
       const dayName = document.getElementById('manual-winner-day').value.trim() || getFrenchDayName();
@@ -2190,62 +2501,13 @@
       state.weeklyWinners = [];
       writeLS(LS_KEYS.WINNERS, []);
       renderUI();
-      showToast('Liste des gagnants de la semaine vidée');
+      showToast('Liste des gagnants vidée');
       if (db) {
         try {
           const q = query(collection(db, 'vip_winners'), where('weekId', '==', state.weekId));
           const snap = await getDocs(q);
           await Promise.all(snap.docs.map((d) => deleteDoc(doc(db, 'vip_winners', d.id))));
         } catch (err) {}
-      }
-    });
-
-    document.getElementById('admin-modal').addEventListener('click', async (e) => {
-      const editIdx = e.target.getAttribute('data-edit-slice');
-      if (editIdx !== null) {
-        const s = state.slices[Number(editIdx)];
-        if (s) {
-          document.getElementById('edit-slice-id').value = s.id;
-          document.getElementById('slice-label-input').value = s.label;
-          document.getElementById('slice-type-select').value = s.type;
-          document.getElementById('slice-color-input').value = s.color;
-          document.getElementById('slice-submit-btn').textContent = 'Modifier';
-        }
-      }
-
-      const delSliceIdx = e.target.getAttribute('data-del-slice');
-      if (delSliceIdx !== null) {
-        if (state.slices.length <= 2) {
-          showToast('Minimum 2 cases requises');
-          return;
-        }
-        state.slices = state.slices.filter((_, i) => i !== Number(delSliceIdx));
-        buildWheelMesh();
-        renderAdminDashboard();
-        await saveConfigEverywhere();
-        showToast('Case supprimée');
-      }
-
-      const delSchedId = e.target.getAttribute('data-del-sched');
-      if (delSchedId) {
-        state.scheduledWinners = state.scheduledWinners.filter((item) => item.id !== delSchedId);
-        writeLS(LS_KEYS.SCHEDULED, state.scheduledWinners);
-        renderAdminDashboard();
-        showToast('Programmation supprimée');
-        if (db) {
-          try { await deleteDoc(doc(db, 'vip_scheduled', delSchedId)); } catch (err) {}
-        }
-      }
-
-      const delWinnerId = e.target.getAttribute('data-del-winner');
-      if (delWinnerId) {
-        state.weeklyWinners = state.weeklyWinners.filter((w) => w.id !== delWinnerId);
-        writeLS(LS_KEYS.WINNERS, state.weeklyWinners);
-        renderUI();
-        showToast('Gagnant retiré');
-        if (db) {
-          try { await deleteDoc(doc(db, 'vip_winners', delWinnerId)); } catch (err) {}
-        }
       }
     });
 
@@ -2268,7 +2530,7 @@
         document.querySelectorAll('.admin-tab-btn').forEach((b) => {
           b.className = 'admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold glass-card text-slate-300 hover:text-white cursor-pointer';
         });
-        btn.className = 'admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white cursor-pointer';
+        btn.className = 'admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white cursor-pointer';
         document.querySelectorAll('.admin-tab-content').forEach((p) => p.classList.add('hidden'));
         document.getElementById(target).classList.remove('hidden');
       });
@@ -2287,14 +2549,13 @@
         p = Math.min(100, p + 10);
         bar.style.width = `${p}%`;
         pct.textContent = `${p}%`;
-        if (p >= 40 && p < 80) status.textContent = 'Initialisation Roue 3D...';
-        if (p >= 80) status.textContent = 'Arène LAGAMEBOY VIP prête !';
+        if (p >= 40 && p < 80) status.textContent = 'Chargement Arène 3D...';
+        if (p >= 80) status.textContent = 'Prêt !';
         if (p >= 100) clearInterval(timer);
       }, 40);
 
       enterBtn.addEventListener('click', () => {
         sfx.unlock();
-        sfx.playLaunch();
         overlay.classList.add('opacity-0', 'pointer-events-none');
         setTimeout(() => {
           overlay.style.display = 'none';
@@ -2303,52 +2564,67 @@
       });
     }
 
-    function bootApp() {
-      const savedPseudo = localStorage.getItem(LS_KEYS.SAVED_PSEUDO);
-      const pseudoInput = document.getElementById('player-pseudo-input');
-      if (savedPseudo) {
-        pseudoInput.value = savedPseudo.replace(/^@+/, '');
-      }
-
-      document.getElementById('sched-date-input').value = getTodayKey();
-
+    async function bootApp() {
       init3DStage();
-      evaluateDailyLock(pseudoInput.value);
-      updateLockVisualState();
       renderUI();
       initFirebaseListeners();
-      startMidnightCountdownTicker();
       startIntro();
       requestAnimationFrame(animateLoop);
+      await initTelegramUser();
 
-      pseudoInput.addEventListener('input', () => {
-        evaluateDailyLock(pseudoInput.value);
-        updateLockVisualState();
-      });
-
+      // Clic sur le bouton central de la roue
       document.getElementById('center-hub-btn').addEventListener('click', handleSpinRequest);
       document.getElementById('footer-spin-trigger').addEventListener('click', handleSpinRequest);
 
-      document.getElementById('quick-pseudo-form').addEventListener('submit', (e) => {
+      // Clic sur la bannière d'état si bloquée
+      document.getElementById('stage-status-banner').addEventListener('click', () => {
+        if (isWheelLockedForCurrentUser()) openLockedWheelModal();
+      });
+
+      // Fermer la modale Roue Bloquée
+      document.getElementById('close-locked-modal-btn').addEventListener('click', () => {
+        const modal = document.getElementById('locked-wheel-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      // Modale Profil
+      document.getElementById('open-profile-btn').addEventListener('click', () => {
+        const user = getCurrentUser();
+        if (user) updateWelcomeAndProfileUI(user);
+        const modal = document.getElementById('profile-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('close-profile-btn').addEventListener('click', () => {
+        const modal = document.getElementById('profile-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      // Fallback pseudo (navigateur externe)
+      document.getElementById('quick-pseudo-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const val = document.getElementById('modal-pseudo-input').value.trim();
-        if (normalizePseudo(val).length < 2) {
-          showToast('Saisis un pseudo Telegram valide');
+        const raw = document.getElementById('modal-pseudo-input').value.trim();
+        const norm = normalizePseudo(raw);
+        if (norm.length < 2) {
+          showToast('Saisis un @pseudo valide');
           return;
         }
-        pseudoInput.value = val;
-        const modal = document.getElementById('quick-pseudo-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        handleSpinRequest();
+        const qModal = document.getElementById('quick-pseudo-modal');
+        qModal.classList.add('hidden');
+        qModal.classList.remove('flex');
+        await registerOrSyncUser({
+          userId: norm,
+          telegramId: 'Externe',
+          username: formatDisplayPseudo(norm),
+          fullName: formatDisplayPseudo(norm),
+          photoUrl: getAvatarFallback(norm)
+        });
       });
 
-      document.getElementById('cancel-quick-pseudo-btn').addEventListener('click', () => {
-        const modal = document.getElementById('quick-pseudo-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      });
-
+      // Son
       document.getElementById('sound-toggle-btn').addEventListener('click', () => {
         sfx.enabled = !sfx.enabled;
         document.getElementById('sound-icon-on').classList.toggle('hidden', !sfx.enabled);
@@ -2356,12 +2632,14 @@
         showToast(sfx.enabled ? 'Son activé' : 'Son coupé');
       });
 
+      // Fermer modale résultat
       document.getElementById('close-result-btn').addEventListener('click', () => {
         const modal = document.getElementById('result-modal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       });
 
+      // Ouvrir / Fermer Admin
       document.getElementById('open-admin-btn').addEventListener('click', () => {
         const modal = document.getElementById('admin-modal');
         modal.classList.remove('hidden');
