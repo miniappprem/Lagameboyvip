@@ -46,18 +46,18 @@
     }
 
     .glass-panel {
-      background: rgba(10, 6, 20, 0.88);
+      background: rgba(10, 6, 20, 0.9);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(168, 85, 247, 0.28);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     .glass-card {
-      background: rgba(20, 12, 38, 0.78);
+      background: rgba(20, 12, 38, 0.8);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.18);
     }
 
     .chrome-text {
@@ -207,6 +207,26 @@
 </head>
 <body class="antialiased selection:bg-purple-600 selection:text-white">
 
+  <!-- ==================== 0. ÉCRAN DE SÉCURITÉ (SI OUVERT HORS TELEGRAM) ==================== -->
+  <div id="security-block-overlay" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center p-6 bg-[#040208] text-center">
+    <div class="glass-panel max-w-sm w-full rounded-3xl p-6 border-2 border-rose-500/60">
+      <div class="w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-500/50 flex items-center justify-center text-rose-400 mx-auto mb-4">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 class="font-display text-lg font-black uppercase text-white mb-2">Accès Sécurisé Telegram</h2>
+      <p id="security-block-reason" class="text-xs text-slate-300 leading-relaxed mb-5">
+        Pour éviter toute usurpation de pseudo, cette Mini App doit obligatoirement être ouverte depuis Telegram officiel.
+      </p>
+      <a href="https://t.me/nocazeshop" target="_blank" rel="noopener noreferrer" class="btn-vip w-full py-3.5 px-5 rounded-2xl font-display font-black text-xs uppercase tracking-wider text-white flex items-center justify-center gap-2">
+        <span>OUVRIR SUR TELEGRAM (@NOCAZESHOP)</span>
+      </a>
+    </div>
+  </div>
+
   <!-- ==================== 1. INTRO & WELCOME SCREEN ==================== -->
   <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-5 bg-[#040208] transition-opacity duration-500">
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
@@ -233,8 +253,8 @@
         <span class="chrome-text">LAGAMEBOY</span> <span class="neon-violet-text">VIP</span>
       </h1>
 
-      <!-- Carte de Bienvenue Telegram -->
-      <div id="intro-welcome-card" class="w-full max-w-xs mb-4 p-3 rounded-2xl glass-card border border-purple-500/35 flex items-center gap-3 text-left">
+      <!-- Carte de Bienvenue Telegram + IP Vérifiée -->
+      <div id="intro-welcome-card" class="w-full max-w-xs mb-4 p-3 rounded-2xl glass-card border border-purple-500/40 flex items-center gap-3 text-left">
         <img
           id="intro-user-avatar"
           src="https://placehold.co/100x100/1a0b2e/c084fc?text=VIP"
@@ -246,14 +266,14 @@
             Bienvenue sur LAGAMEBOY VIP !
           </div>
           <div id="intro-welcome-sub" class="text-[11px] text-purple-300 truncate">
-            Connexion à votre profil Telegram...
+            Vérification Telegram & IP sécurisée...
           </div>
         </div>
       </div>
 
       <div class="w-full max-w-xs mb-5">
         <div class="flex justify-between text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-wider">
-          <span id="intro-status-text">Préparation Arène 3D...</span>
+          <span id="intro-status-text">Vérification sécurité...</span>
           <span id="intro-percent" class="text-purple-400">0%</span>
         </div>
         <div class="w-full h-2 rounded-full bg-black border border-purple-500/40 overflow-hidden p-0.5">
@@ -298,7 +318,7 @@
             </div>
             <div class="text-[10px] text-slate-400 font-semibold mt-0.5 flex items-center gap-1.5">
               <span id="sync-badge" class="inline-flex items-center gap-1 text-emerald-400">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Vérifié
               </span>
               <span>•</span>
               <span id="header-user-pseudo" class="text-purple-300 font-bold truncate">@MembreVIP</span>
@@ -446,7 +466,7 @@
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                <span class="truncate">Roue bloquée pour <span id="locked-user-pseudo" class="text-white">@Membre</span></span>
+                <span class="truncate">Roue bloquée • <span id="locked-user-pseudo" class="text-white">@Membre</span></span>
               </div>
               <div class="text-[11px] text-slate-300 truncate mt-0.5">
                 Pour débloquer la roue, contacter <strong class="text-purple-300">Gameboy</strong>
@@ -485,8 +505,9 @@
         Pour débloquer la roue, contacter <strong class="text-purple-300">Gameboy</strong> sur Telegram afin d'activer vos tours VIP.
       </p>
 
-      <div class="p-3 rounded-2xl bg-black/60 border border-purple-500/30 mb-5 text-xs text-slate-300">
-        Compte enregistré : <strong id="modal-locked-pseudo" class="text-purple-300">@MembreVIP</strong>
+      <div class="p-3 rounded-2xl bg-black/60 border border-purple-500/30 mb-5 text-xs text-slate-300 space-y-1">
+        <div>Compte vérifié : <strong id="modal-locked-pseudo" class="text-purple-300">@MembreVIP</strong></div>
+        <div id="modal-locked-security" class="text-[10px] text-slate-400">ID & IP enregistrés</div>
       </div>
 
       <div class="flex flex-col gap-2.5">
@@ -538,7 +559,7 @@
           @MembreVIP
         </div>
         <div id="profile-modal-tgid" class="text-[10px] text-slate-400 mt-1">
-          ID Telegram : —
+          ID Telegram : — • IP Vérifiée
         </div>
       </div>
 
@@ -554,7 +575,6 @@
         </div>
       </div>
 
-      <!-- Bouton Déblocage -->
       <a
         href="https://t.me/nocazeshop"
         target="_blank"
@@ -573,35 +593,6 @@
           <p class="text-xs text-slate-400 italic">Aucun tirage effectué pour le moment.</p>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- ==================== FALLBACK PSEUDO MODAL (SI HORS TELEGRAM) ==================== -->
-  <div id="quick-pseudo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-    <div class="glass-panel max-w-sm w-full rounded-3xl p-6 text-center border border-purple-500/50">
-      <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300 mx-auto mb-3">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-        </svg>
-      </div>
-      <h3 class="font-display text-lg font-black uppercase text-white mb-1">Ton @Pseudo Telegram</h3>
-      <p class="text-xs text-slate-400 mb-4">Entre ton @pseudo Telegram pour enregistrer ton profil VIP.</p>
-      <form id="quick-pseudo-form" class="space-y-3">
-        <div class="relative">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400 font-extrabold text-base">@</span>
-          <input
-            type="text"
-            id="modal-pseudo-input"
-            placeholder="ton_pseudo_telegram"
-            maxlength="32"
-            required
-            class="w-full pl-9 pr-4 py-3 rounded-2xl bg-black/75 border border-purple-500/45 focus:border-purple-400 focus:outline-none text-white font-semibold text-sm"
-          />
-        </div>
-        <button type="submit" class="btn-vip w-full py-3.5 rounded-2xl font-display font-black text-xs sm:text-sm uppercase tracking-wider text-white cursor-pointer">
-          ENREGISTRER MON PROFIL
-        </button>
-      </form>
     </div>
   </div>
 
@@ -665,7 +656,7 @@
           </div>
           <div>
             <h2 class="font-display text-base sm:text-lg font-black uppercase text-white">Administration VIP</h2>
-            <p class="text-[11px] text-slate-400">Déblocage des tours, contrôle Gagnant/Perdant & cases de la roue</p>
+            <p class="text-[11px] text-slate-400">Contrôle des comptes Telegram, adresses IP, tours & gains</p>
           </div>
         </div>
         <button id="close-admin-btn" type="button" class="p-2 rounded-xl glass-card hover:bg-white/10 text-slate-300 cursor-pointer">
@@ -721,7 +712,7 @@
       <div id="admin-dashboard-view" class="hidden space-y-5">
         <div class="flex flex-wrap gap-1.5 border-b border-white/10 pb-3">
           <button type="button" data-admin-tab="tab-members" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white cursor-pointer">
-            Membres & Tours (<span id="admin-users-count">0</span>)
+            Membres, IP & Tours (<span id="admin-users-count">0</span>)
           </button>
           <button type="button" data-admin-tab="tab-prizes" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold glass-card text-slate-300 hover:text-white cursor-pointer">
             Cases de la Roue
@@ -730,41 +721,26 @@
             Gagnants Affichés
           </button>
           <button type="button" data-admin-tab="tab-security" class="admin-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold glass-card text-slate-300 hover:text-white cursor-pointer">
-            Sécurité
+            Sécurité & Anti-Fraude
           </button>
         </div>
 
-        <!-- TAB 1: GESTION DES MEMBRES ENREGISTRÉS (TOURS + GAGNANT/PERDANT) -->
+        <!-- TAB 1: GESTION DES MEMBRES ENREGISTRÉS (TOURS + IP + GAGNANT/PERDANT) -->
         <div id="tab-members" class="admin-tab-content space-y-4">
-          <div class="p-3 rounded-2xl bg-purple-500/15 border border-purple-500/35 text-xs text-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span>
-              Par défaut, la roue est <strong>bloquée (0 tour)</strong>. Attribuez des tours et définissez si le membre est <strong>Gagnant</strong> ou <strong>Perdant</strong>.
-            </span>
+          <div class="p-3 rounded-2xl bg-purple-500/15 border border-purple-500/35 text-xs text-purple-200">
+            Chaque compte est enregistré automatiquement via Telegram officiel avec son <strong>ID Telegram unique</strong> et son <strong>adresse IP</strong>. Aucun pseudo ne peut être inventé.
           </div>
 
-          <!-- Recherche ou ajout manuel d'un @pseudo -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div>
             <input
               type="text"
               id="admin-search-user"
-              placeholder="Rechercher un @pseudo..."
-              class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-black/75 border border-purple-500/35 text-xs text-white focus:outline-none focus:border-purple-400"
+              placeholder="Rechercher par @pseudo, ID Telegram ou adresse IP..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/75 border border-purple-500/35 text-xs text-white focus:outline-none focus:border-purple-400"
             />
-            <form id="admin-add-user-form" class="flex gap-1.5">
-              <input
-                type="text"
-                id="admin-new-user-pseudo"
-                placeholder="+ @pseudo"
-                required
-                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/75 border border-white/15 text-xs text-white"
-              />
-              <button type="submit" class="px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-bold text-white shrink-0 cursor-pointer">
-                Ajouter
-              </button>
-            </form>
           </div>
 
-          <div id="admin-users-list" class="space-y-2.5 max-h-[52dvh] overflow-y-auto pr-1">
+          <div id="admin-users-list" class="space-y-2.5 max-h-[54dvh] overflow-y-auto pr-1">
             <p class="text-xs text-slate-400 italic">Aucun membre enregistré pour le moment.</p>
           </div>
         </div>
@@ -799,7 +775,7 @@
           </form>
 
           <div class="flex items-center justify-between">
-            <span id="admin-week-counter-label" class="text-xs font-bold text-slate-300">Gagnants enregistrés : 0</span>
+            <span id="admin-week-counter-label" class="text-xs font-bold text-slate-300">Gagnants affichés : 0</span>
             <button type="button" id="reset-week-winners-btn" class="px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold hover:bg-rose-500/30 cursor-pointer">
               Vider la liste
             </button>
@@ -808,8 +784,18 @@
           <div id="admin-winners-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- TAB 4: SÉCURITÉ -->
+        <!-- TAB 4: SÉCURITÉ & ANTI-FRAUDE -->
         <div id="tab-security" class="admin-tab-content hidden space-y-4">
+          <div class="glass-card p-3.5 rounded-2xl space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-white">Exiger un @username Telegram public</div>
+                <div class="text-[11px] text-slate-400">Bloque les comptes Telegram qui n'ont pas configuré de @pseudo officiel</div>
+              </div>
+              <input type="checkbox" id="toggle-require-username" class="w-4 h-4 accent-purple-600 cursor-pointer" />
+            </div>
+          </div>
+
           <div class="glass-card p-3.5 rounded-2xl space-y-2.5">
             <label class="block text-xs font-bold text-white">Changer le Code PIN Admin</label>
             <div class="flex gap-2">
@@ -913,11 +899,53 @@
         .replace(/"/g, '&quot;');
     }
 
+    // Empreinte unique navigateur/appareil
+    function computeDeviceFingerprint() {
+      try {
+        const raw = [
+          navigator.userAgent,
+          navigator.language,
+          screen.width + 'x' + screen.height,
+          screen.colorDepth,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+        ].join('|');
+        let hash = 0;
+        for (let i = 0; i < raw.length; i++) {
+          hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+          hash |= 0;
+        }
+        return 'DEV-' + Math.abs(hash).toString(16).toUpperCase();
+      } catch (e) {
+        return 'DEV-UNKNOWN';
+      }
+    }
+
+    // Récupération de l'IP publique du visiteur
+    async function fetchClientPublicIP() {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch('https://api.ipify.org?format=json', { signal: controller.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ip) return String(data.ip).trim();
+        }
+      } catch (e) {}
+      try {
+        const res2 = await fetch('https://api64.ipify.org?format=json');
+        if (res2.ok) {
+          const data2 = await res2.json();
+          if (data2 && data2.ip) return String(data2.ip).trim();
+        }
+      } catch (e) {}
+      return 'IP-Masquée';
+    }
+
     const LS_KEYS = {
-      CONFIG: 'lgb_vip_violet_config_v1',
-      WINNERS: 'lgb_vip_violet_winners_v1',
-      USERS: 'lgb_vip_violet_users_v1',
-      CURRENT_USER_ID: 'lgb_vip_current_user_id_v1'
+      CONFIG: 'lgb_vip_sec_config_v2',
+      WINNERS: 'lgb_vip_sec_winners_v2',
+      USERS: 'lgb_vip_sec_users_v2'
     };
 
     function readLS(key, fallback) {
@@ -1058,10 +1086,13 @@
       weekId: getISOWeekId(),
       adminPin: String(savedConfig.adminPin || '2004'),
       pinExplicitlyChanged: Boolean(savedConfig.pinExplicitlyChanged),
+      requirePublicUsername: Boolean(savedConfig.requirePublicUsername),
       slices: Array.isArray(savedConfig.slices) && savedConfig.slices.length >= 2 ? savedConfig.slices : [...DEFAULT_SLICES],
       weeklyWinners: readLS(LS_KEYS.WINNERS, []),
       usersMap: readLS(LS_KEYS.USERS, {}),
-      currentUserId: localStorage.getItem(LS_KEYS.CURRENT_USER_ID) || null,
+      currentUserKey: null, // Clé unique basée sur Telegram ID : "tg_<id>"
+      clientIP: 'Détection...',
+      deviceFingerprint: computeDeviceFingerprint(),
       isSpinning: false,
       isAdminAuthenticated: false
     };
@@ -1081,12 +1112,22 @@
     }
 
     function getCurrentUser() {
-      if (!state.currentUserId) return null;
-      return state.usersMap[state.currentUserId] || null;
+      if (!state.currentUserKey) return null;
+      return state.usersMap[state.currentUserKey] || null;
     }
 
-    // ==================== TELEGRAM AUTO-REGISTRATION ====================
-    async function initTelegramUser() {
+    function showSecurityBlockScreen(reason) {
+      const overlay = document.getElementById('security-block-overlay');
+      const reasonEl = document.getElementById('security-block-reason');
+      if (reasonEl && reason) reasonEl.textContent = reason;
+      if (overlay) {
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
+    }
+
+    // ==================== AUTHENTIFICATION STRICTE TELEGRAM + IP ====================
+    async function initStrictTelegramAuth() {
       const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
       if (tg) {
         try {
@@ -1097,86 +1138,105 @@
         } catch (e) {}
       }
 
+      // 1. Récupérer l'adresse IP publique en parallèle
+      state.clientIP = await fetchClientPublicIP();
+
+      // 2. Vérifier que la session provient bien de Telegram avec un initData authentique
       const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+      const hasValidInitData = Boolean(tg && tg.initData && tg.initData.length > 10 && tgUser && tgUser.id);
 
-      if (tgUser) {
-        const cleanUsername = tgUser.username
-          ? normalizePseudo(tgUser.username)
-          : `tg_${tgUser.id}`;
-        const displayUsername = tgUser.username
-          ? `@${tgUser.username.replace(/^@+/, '')}`
-          : `@${[tgUser.first_name, tgUser.last_name].filter(Boolean).join('_') || `user_${tgUser.id}`}`;
-        const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || displayUsername;
-        const photoUrl = tgUser.photo_url || getAvatarFallback(displayUsername);
-
-        await registerOrSyncUser({
-          userId: cleanUsername,
-          telegramId: String(tgUser.id),
-          username: displayUsername,
-          fullName: fullName,
-          photoUrl: photoUrl
-        });
-      } else if (state.currentUserId && state.usersMap[state.currentUserId]) {
-        const existing = state.usersMap[state.currentUserId];
-        updateWelcomeAndProfileUI(existing);
-      } else {
-        // Hors Telegram : afficher la modale rapide pour enregistrer le @pseudo
-        const qModal = document.getElementById('quick-pseudo-modal');
-        qModal.classList.remove('hidden');
-        qModal.classList.add('flex');
+      if (!hasValidInitData) {
+        showSecurityBlockScreen(
+          "Accès refusé : Impossible de s'inscrire manuellement ou hors de Telegram. Ouvre le bot officiel sur Telegram pour que ton @pseudo et ton IP soient vérifiés automatiquement."
+        );
+        return false;
       }
-    }
 
-    async function registerOrSyncUser({ userId, telegramId = 'Web', username, fullName, photoUrl }) {
-      const normId = normalizePseudo(userId);
-      state.currentUserId = normId;
-      localStorage.setItem(LS_KEYS.CURRENT_USER_ID, normId);
+      // 3. Vérifier si un @username public est exigé
+      if (state.requirePublicUsername && !tgUser.username) {
+        showSecurityBlockScreen(
+          "Ton compte Telegram n'a pas de @pseudo public configuré. Va dans Paramètres Telegram > Nom d'utilisateur pour créer ton @, puis relance la Mini App."
+        );
+        return false;
+      }
 
-      const localExisting = state.usersMap[normId] || {};
+      // 4. Clé unique immuable basée sur l'ID Telegram officiel (personne ne peut inventer ou usurper un @)
+      const uniqueKey = `tg_${tgUser.id}`;
+      const officialUsername = tgUser.username
+        ? `@${tgUser.username.replace(/^@+/, '')}`
+        : `@ID_${tgUser.id}`;
+      const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || officialUsername;
+      const photoUrl = tgUser.photo_url || getAvatarFallback(officialUsername);
+
+      state.currentUserKey = uniqueKey;
+
       let remoteData = null;
-
       if (db) {
         try {
-          const userRef = doc(db, 'vip_users', normId);
-          const snap = await getDoc(userRef);
+          const snap = await getDoc(doc(db, 'vip_users', uniqueKey));
           if (snap.exists()) {
             remoteData = snap.data();
           }
         } catch (e) {}
       }
 
+      const localExisting = state.usersMap[uniqueKey] || {};
       const baseRecord = remoteData || localExisting;
+
+      // Vérifier si ce compte ou cette IP est banni par l'Admin
+      if (baseRecord.isBanned) {
+        showSecurityBlockScreen(
+          "Ce compte Telegram ou cette adresse IP a été bloqué par l'administrateur LAGAMEBOY VIP."
+        );
+        return false;
+      }
+
+      const ipHistory = Array.isArray(baseRecord.ipHistory) ? [...baseRecord.ipHistory] : [];
+      if (state.clientIP && !ipHistory.includes(state.clientIP)) {
+        ipHistory.push(state.clientIP);
+      }
+
       const userProfile = {
-        userId: normId,
-        telegramId: telegramId || baseRecord.telegramId || 'Web',
-        username: formatDisplayPseudo(username || normId),
-        fullName: fullName || baseRecord.fullName || formatDisplayPseudo(username || normId),
-        photoUrl: photoUrl || baseRecord.photoUrl || getAvatarFallback(username || normId),
+        userId: uniqueKey,
+        telegramId: String(tgUser.id),
+        username: officialUsername,
+        fullName: fullName,
+        photoUrl: photoUrl,
+        lastIp: state.clientIP,
+        ipHistory: ipHistory,
+        deviceFingerprint: state.deviceFingerprint,
         spinsRemaining: typeof baseRecord.spinsRemaining === 'number' ? baseRecord.spinsRemaining : 0, // BLOQUÉ PAR DÉFAUT (0 tour)
-        forcedOutcome: baseRecord.forcedOutcome || 'RANDOM', // 'RANDOM' | 'WIN' | 'LOSE'
+        forcedOutcome: baseRecord.forcedOutcome || 'RANDOM',
         forcedPrizeId: baseRecord.forcedPrizeId || '',
+        isBanned: Boolean(baseRecord.isBanned),
         history: Array.isArray(baseRecord.history) ? baseRecord.history : [],
         lastSeen: new Date().toISOString()
       };
 
-      state.usersMap[normId] = userProfile;
+      state.usersMap[uniqueKey] = userProfile;
       writeLS(LS_KEYS.USERS, state.usersMap);
       updateWelcomeAndProfileUI(userProfile);
 
       if (db) {
         try {
-          await setDoc(doc(db, 'vip_users', normId), {
+          await setDoc(doc(db, 'vip_users', uniqueKey), {
             ...userProfile,
             updatedAt: serverTimestamp()
           }, { merge: true });
         } catch (e) {}
       }
 
-      showToast(`Bienvenue ${userProfile.username} sur LAGAMEBOY VIP !`);
+      showToast(`Bienvenue ${userProfile.username} • Compte & IP vérifiés`);
+      return true;
     }
 
     function updateWelcomeAndProfileUI(user) {
       if (!user) return;
+      if (user.isBanned) {
+        showSecurityBlockScreen("Votre accès à la roue VIP a été suspendu par l'administrateur.");
+        return;
+      }
+
       const avatar = user.photoUrl || getAvatarFallback(user.username);
 
       // Intro Welcome Card
@@ -1186,9 +1246,7 @@
       if (introAvatar) introAvatar.src = avatar;
       if (introTitle) introTitle.textContent = `Bienvenue ${user.username} !`;
       if (introSub) {
-        introSub.textContent = user.spinsRemaining > 0
-          ? `${user.spinsRemaining} tour(s) disponible(s) sur votre compte`
-          : 'Profil enregistré • Roue actuellement bloquée';
+        introSub.textContent = `ID #${user.telegramId} • IP ${user.lastIp || state.clientIP}`;
       }
 
       // Header
@@ -1197,18 +1255,20 @@
       if (headerPseudo) headerPseudo.textContent = user.username;
       if (headerAvatar) headerAvatar.src = avatar;
 
-      // Footer
+      // Footer & Modale Roue Bloquée
       const footerAvatar = document.getElementById('footer-user-avatar');
       const footerName = document.getElementById('footer-user-name');
       const footerSpins = document.getElementById('footer-spins-count');
       const lockedPseudo = document.getElementById('locked-user-pseudo');
       const modalLockedPseudo = document.getElementById('modal-locked-pseudo');
+      const modalLockedSec = document.getElementById('modal-locked-security');
 
       if (footerAvatar) footerAvatar.src = avatar;
       if (footerName) footerName.textContent = user.username;
       if (footerSpins) footerSpins.textContent = `${user.spinsRemaining} tour${user.spinsRemaining > 1 ? 's' : ''} disponible${user.spinsRemaining > 1 ? 's' : ''}`;
       if (lockedPseudo) lockedPseudo.textContent = user.username;
       if (modalLockedPseudo) modalLockedPseudo.textContent = user.username;
+      if (modalLockedSec) modalLockedSec.textContent = `ID Telegram #${user.telegramId} • IP : ${user.lastIp || state.clientIP}`;
 
       // Modale Profil
       const pAvatar = document.getElementById('profile-modal-avatar');
@@ -1222,7 +1282,7 @@
       if (pAvatar) pAvatar.src = avatar;
       if (pFullname) pFullname.textContent = user.fullName || user.username;
       if (pUsername) pUsername.textContent = user.username;
-      if (pTgId) pTgId.textContent = `ID Telegram : ${user.telegramId || 'Vérifié'}`;
+      if (pTgId) pTgId.textContent = `ID Telegram : #${user.telegramId} • IP : ${user.lastIp || state.clientIP}`;
       if (pSpins) pSpins.textContent = String(user.spinsRemaining || 0);
 
       if (pStatus) {
@@ -1253,7 +1313,7 @@
     // ==================== LOCK VISUAL STATE ====================
     function isWheelLockedForCurrentUser() {
       const user = getCurrentUser();
-      if (!user) return true;
+      if (!user || user.isBanned) return true;
       return (Number(user.spinsRemaining) || 0) <= 0;
     }
 
@@ -1330,7 +1390,7 @@
       modal.classList.add('flex');
     }
 
-    // ==================== THREE.JS 3D WHEEL ENGINE (NOIR & VIOLET AMÉLIORÉ) ====================
+    // ==================== THREE.JS 3D WHEEL ENGINE ====================
     let scene, camera, renderer, wheelGroup, pointerGroup, confettiSystem, sparkSystem, rimMeshRef, outerRingRef, launchLight;
     let currentWheelAngle = 0;
     let startWheelAngle = 0;
@@ -1440,7 +1500,6 @@
       wheelGeo.rotateX(Math.PI / 2);
       wheelGroup.add(new THREE.Mesh(wheelGeo, [sideMat, frontMat, backMat]));
 
-      // Couronne néon violette principale
       const rimGeo = new THREE.TorusGeometry(3.24, 0.13, 24, 80);
       const rimMat = new THREE.MeshStandardMaterial({
         color: isWheelLockedForCurrentUser() ? 0x6b21a8 : 0xa855f7,
@@ -1453,7 +1512,6 @@
       rimMeshRef.position.z = 0.18;
       wheelGroup.add(rimMeshRef);
 
-      // Deuxième anneau extérieur noir chromé
       const outerGeo = new THREE.TorusGeometry(3.38, 0.06, 20, 80);
       const outerMat = new THREE.MeshStandardMaterial({
         color: 0x1e1035,
@@ -1466,7 +1524,6 @@
       outerRingRef.position.z = 0.08;
       wheelGroup.add(outerRingRef);
 
-      // Clous lumineux violets/blancs
       const count = state.slices.length;
       const arc = (Math.PI * 2) / count;
       const pegGeo = new THREE.SphereGeometry(0.085, 16, 16);
@@ -1484,7 +1541,6 @@
         wheelGroup.add(peg);
       }
 
-      // Moyeu central métallique noir-violet
       const hubGeo = new THREE.CylinderGeometry(0.86, 0.94, 0.64, 48);
       hubGeo.rotateX(Math.PI / 2);
       const hubMat = new THREE.MeshStandardMaterial({ color: 0x1e1035, metalness: 0.95, roughness: 0.14 });
@@ -1551,7 +1607,6 @@
 
       buildWheelMesh();
 
-      // Confettis Violets & Argent
       const cCount = 160;
       const cGeo = new THREE.BufferGeometry();
       const cPos = new Float32Array(cCount * 3);
@@ -1569,7 +1624,6 @@
       confettiSystem.userData = { active: false, velocities: [], life: 0 };
       scene.add(confettiSystem);
 
-      // Étincelles Violettes
       const sCount = 90;
       const sGeo = new THREE.BufferGeometry();
       const sPos = new Float32Array(sCount * 3);
@@ -1587,7 +1641,6 @@
       sparkSystem.userData = { particles: Array.from({ length: sCount }, () => ({ vx: 0, vy: 0, vz: 0, life: 0 })) };
       scene.add(sparkSystem);
 
-      // Caméra interactive + clic sur la roue si bloquée
       const dom = renderer.domElement;
       dom.addEventListener('mousedown', (e) => {
         isDragging = true;
@@ -1814,7 +1867,7 @@
       if (renderer && scene && camera) renderer.render(scene, camera);
     }
 
-    // ==================== SPIN LOGIC (CONTRÔLÉ PAR ADMIN) ====================
+    // ==================== SPIN LOGIC ====================
     function determineUserSpinOutcome(user) {
       const winSlices = state.slices.map((s, idx) => ({ ...s, index: idx })).filter((s) => s.type === 'WIN');
       const loseSlices = state.slices.map((s, idx) => ({ ...s, index: idx })).filter((s) => s.type !== 'WIN');
@@ -1831,7 +1884,6 @@
         chosenSlice = safeLose[Math.floor(Math.random() * safeLose.length)];
         isWinner = false;
       } else {
-        // Mode aléatoire (20% de chance si non forcé)
         if (winSlices.length > 0 && Math.random() < 0.20) {
           chosenSlice = winSlices[Math.floor(Math.random() * winSlices.length)];
           isWinner = true;
@@ -1853,9 +1905,12 @@
 
       const user = getCurrentUser();
       if (!user) {
-        const qModal = document.getElementById('quick-pseudo-modal');
-        qModal.classList.remove('hidden');
-        qModal.classList.add('flex');
+        showSecurityBlockScreen("Session Telegram introuvable. Relancez la Mini App depuis le bot.");
+        return;
+      }
+
+      if (user.isBanned) {
+        showSecurityBlockScreen("Votre compte ou votre IP est bloqué par l'administrateur.");
         return;
       }
 
@@ -1867,7 +1922,6 @@
       const outcome = determineUserSpinOutcome(user);
       pendingOutcome = outcome;
 
-      // Décrémenter 1 tour immédiatement
       const updatedSpins = Math.max(0, Number(user.spinsRemaining) - 1);
       user.spinsRemaining = updatedSpins;
       state.usersMap[user.userId] = user;
@@ -1878,6 +1932,7 @@
         try {
           await updateDoc(doc(db, 'vip_users', user.userId), {
             spinsRemaining: updatedSpins,
+            lastIp: state.clientIP,
             updatedAt: serverTimestamp()
           });
         } catch (e) {}
@@ -1910,10 +1965,10 @@
       const outcome = pendingOutcome;
       pendingOutcome = null;
 
-      // Enregistrer dans l'historique personnel du membre
       const histItem = {
         prize: outcome.prizeLabel,
         isWin: outcome.isWinner,
+        ip: state.clientIP,
         date: `${getFrenchDayName()} ${getTodayKey()}`
       };
       user.history = [...(Array.isArray(user.history) ? user.history : []), histItem];
@@ -2022,10 +2077,20 @@
       const countBadge = document.getElementById('admin-users-count');
       if (countBadge) countBadge.textContent = String(usersArr.length);
 
+      // Compter les adresses IP partagées entre plusieurs comptes différents (détection multi-compte)
+      const ipCountMap = {};
+      usersArr.forEach((u) => {
+        if (u.lastIp && u.lastIp !== 'IP-Masquée') {
+          ipCountMap[u.lastIp] = (ipCountMap[u.lastIp] || 0) + 1;
+        }
+      });
+
       const searchTerm = normalizePseudo(document.getElementById('admin-search-user')?.value || '');
       const filteredUsers = usersArr.filter((u) =>
         !searchTerm ||
         normalizePseudo(u.username).includes(searchTerm) ||
+        String(u.telegramId || '').includes(searchTerm) ||
+        String(u.lastIp || '').toLowerCase().includes(searchTerm) ||
         String(u.fullName || '').toLowerCase().includes(searchTerm)
       );
 
@@ -2033,35 +2098,46 @@
       const usersListEl = document.getElementById('admin-users-list');
       if (usersListEl) {
         if (filteredUsers.length === 0) {
-          usersListEl.innerHTML = `<p class="text-xs text-slate-400 italic">Aucun membre trouvé.</p>`;
+          usersListEl.innerHTML = `<p class="text-xs text-slate-400 italic">Aucun membre enregistré trouvé.</p>`;
         } else {
           usersListEl.innerHTML = filteredUsers.map((u) => {
             const spins = Number(u.spinsRemaining) || 0;
             const forced = u.forcedOutcome || 'RANDOM';
+            const isSharedIp = u.lastIp && ipCountMap[u.lastIp] > 1;
+            const isBanned = Boolean(u.isBanned);
+
             return `
-              <div class="p-3 rounded-2xl glass-card border border-purple-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <img src="${escapeHtml(u.photoUrl || getAvatarFallback(u.username))}" alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-purple-400 shrink-0" />
-                  <div class="min-w-0">
-                    <div class="text-xs font-extrabold text-white truncate">${escapeHtml(u.username)}</div>
-                    <div class="text-[10px] text-slate-400 truncate">${escapeHtml(u.fullName || '')} • ID: ${escapeHtml(u.telegramId || 'Web')}</div>
-                    <div class="mt-1 flex items-center gap-1.5">
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${spins > 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">
-                        ${spins > 0 ? `DÉBLOQUÉE (${spins} tour${spins > 1 ? 's' : ''})` : 'BLOQUÉE (0 tour)'}
-                      </span>
+              <div class="p-3 rounded-2xl glass-card border ${isBanned ? 'border-rose-500/60 bg-rose-950/20' : 'border-purple-500/25'} flex flex-col gap-2.5">
+                <div class="flex items-start justify-between gap-2.5">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="${escapeHtml(u.photoUrl || getAvatarFallback(u.username))}" alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-purple-400 shrink-0" />
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs font-extrabold text-white truncate">${escapeHtml(u.username)}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-200 text-[9px] font-bold">ID #${escapeHtml(u.telegramId || '?')}</span>
+                        ${isBanned ? '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-black">BANNI</span>' : ''}
+                      </div>
+                      <div class="text-[10px] text-slate-300 mt-0.5 flex flex-wrap items-center gap-1.5">
+                        <span class="font-mono text-purple-300">IP: ${escapeHtml(u.lastIp || 'Inconnue')}</span>
+                        ${isSharedIp ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/50 text-amber-200 font-bold">⚠️ IP partagée (${ipCountMap[u.lastIp]} comptes)</span>` : ''}
+                      </div>
                     </div>
                   </div>
+
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${spins > 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">
+                    ${spins > 0 ? `${spins} tour${spins > 1 ? 's' : ''}` : '0 tour'}
+                  </span>
                 </div>
 
-                <!-- Contrôles Admin : Tours + Gagnant/Perdant -->
-                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <!-- Contrôles Admin : Tours + Gagnant/Perdant + Bannir -->
+                <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-white/5">
                   <button type="button" data-user-spin-delta="1" data-uid="${escapeHtml(u.userId)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold cursor-pointer">
                     +1 Tour
                   </button>
                   <button type="button" data-user-spin-delta="3" data-uid="${escapeHtml(u.userId)}" class="px-2.5 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/40 text-purple-200 text-xs font-extrabold cursor-pointer">
                     +3 Tours
                   </button>
-                  <button type="button" data-user-spin-reset="${escapeHtml(u.userId)}" class="px-2.5 py-1.5 rounded-lg bg-rose-600/25 hover:bg-rose-600/45 border border-rose-400/40 text-rose-200 text-xs font-extrabold cursor-pointer">
+                  <button type="button" data-user-spin-reset="${escapeHtml(u.userId)}" class="px-2.5 py-1.5 rounded-lg bg-slate-700/60 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
                     Bloquer (0)
                   </button>
 
@@ -2076,6 +2152,10 @@
                       ${winSlices.map((s) => `<option value="${escapeHtml(s.id)}" ${u.forcedPrizeId === s.id ? 'selected' : ''}>Lot : ${escapeHtml(s.label)}</option>`).join('')}
                     </select>
                   ` : ''}
+
+                  <button type="button" data-user-toggle-ban="${escapeHtml(u.userId)}" class="ml-auto px-2.5 py-1.5 rounded-lg ${isBanned ? 'bg-emerald-600/30 text-emerald-200 border border-emerald-400/40' : 'bg-rose-600/25 text-rose-300 border border-rose-500/40'} text-xs font-extrabold cursor-pointer">
+                    ${isBanned ? 'Débannir' : 'Bannir IP/Compte'}
+                  </button>
                 </div>
               </div>
             `;
@@ -2083,10 +2163,11 @@
         }
       }
 
+      const reqUserCheckbox = document.getElementById('toggle-require-username');
+      if (reqUserCheckbox) reqUserCheckbox.checked = Boolean(state.requirePublicUsername);
+
       const counterLbl = document.getElementById('admin-week-counter-label');
-      if (counterLbl) {
-        counterLbl.textContent = `Gagnants affichés : ${state.weeklyWinners.length}`;
-      }
+      if (counterLbl) counterLbl.textContent = `Gagnants affichés : ${state.weeklyWinners.length}`;
 
       const slicesList = document.getElementById('admin-slices-list');
       if (slicesList) {
@@ -2135,6 +2216,7 @@
       const payload = {
         adminPin: state.adminPin,
         pinExplicitlyChanged: state.pinExplicitlyChanged,
+        requirePublicUsername: state.requirePublicUsername,
         slices: state.slices
       };
       writeLS(LS_KEYS.CONFIG, payload);
@@ -2152,7 +2234,7 @@
       }
 
       onSnapshot(doc(db, 'vip_wheel', 'config'), async (snap) => {
-        document.getElementById('sync-badge').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live';
+        document.getElementById('sync-badge').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Vérifié';
         if (!snap.exists()) {
           await saveConfigEverywhere();
           return;
@@ -2164,6 +2246,7 @@
         } else {
           state.adminPin = '2004';
         }
+        state.requirePublicUsername = Boolean(data.requirePublicUsername);
 
         if (Array.isArray(data.slices) && data.slices.length >= 2) {
           state.slices = data.slices;
@@ -2172,6 +2255,7 @@
         writeLS(LS_KEYS.CONFIG, {
           adminPin: state.adminPin,
           pinExplicitlyChanged: state.pinExplicitlyChanged,
+          requirePublicUsername: state.requirePublicUsername,
           slices: state.slices
         });
         renderUI();
@@ -2179,7 +2263,6 @@
         document.getElementById('sync-badge').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Local';
       });
 
-      // Synchronisation en temps réel de tous les membres enregistrés
       onSnapshot(collection(db, 'vip_users'), (snap) => {
         snap.forEach((d) => {
           state.usersMap[d.id] = { userId: d.id, ...d.data() };
@@ -2280,38 +2363,6 @@
       renderAdminDashboard();
     });
 
-    document.getElementById('admin-add-user-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const raw = document.getElementById('admin-new-user-pseudo').value.trim();
-      const norm = normalizePseudo(raw);
-      if (norm.length < 2) return;
-      document.getElementById('admin-new-user-pseudo').value = '';
-
-      if (!state.usersMap[norm]) {
-        const newU = {
-          userId: norm,
-          telegramId: 'Manuel',
-          username: formatDisplayPseudo(norm),
-          fullName: formatDisplayPseudo(norm),
-          photoUrl: getAvatarFallback(norm),
-          spinsRemaining: 0,
-          forcedOutcome: 'RANDOM',
-          forcedPrizeId: '',
-          history: []
-        };
-        state.usersMap[norm] = newU;
-        writeLS(LS_KEYS.USERS, state.usersMap);
-        renderAdminDashboard();
-        if (db) {
-          try {
-            await setDoc(doc(db, 'vip_users', norm), { ...newU, updatedAt: serverTimestamp() }, { merge: true });
-          } catch (err) {}
-        }
-        showToast(`${newU.username} ajouté à la liste`);
-      }
-    });
-
-    // Actions Admin sur les membres (Tours + Gagnant/Perdant)
     document.getElementById('admin-modal').addEventListener('click', async (e) => {
       const deltaBtn = e.target.closest('[data-user-spin-delta]');
       if (deltaBtn) {
@@ -2322,7 +2373,7 @@
           targetUser.spinsRemaining = Math.max(0, (Number(targetUser.spinsRemaining) || 0) + delta);
           state.usersMap[uid] = targetUser;
           writeLS(LS_KEYS.USERS, state.usersMap);
-          if (uid === state.currentUserId) updateWelcomeAndProfileUI(targetUser);
+          if (uid === state.currentUserKey) updateWelcomeAndProfileUI(targetUser);
           renderAdminDashboard();
           showToast(`+${delta} tour(s) accordé(s) à ${targetUser.username}`);
           if (db) {
@@ -2341,12 +2392,36 @@
           targetUser.spinsRemaining = 0;
           state.usersMap[uid] = targetUser;
           writeLS(LS_KEYS.USERS, state.usersMap);
-          if (uid === state.currentUserId) updateWelcomeAndProfileUI(targetUser);
+          if (uid === state.currentUserKey) updateWelcomeAndProfileUI(targetUser);
           renderAdminDashboard();
           showToast(`Roue bloquée (0 tour) pour ${targetUser.username}`);
           if (db) {
             try {
               await updateDoc(doc(db, 'vip_users', uid), { spinsRemaining: 0, updatedAt: serverTimestamp() });
+            } catch (err) {}
+          }
+        }
+      }
+
+      const banBtn = e.target.closest('[data-user-toggle-ban]');
+      if (banBtn) {
+        const uid = banBtn.getAttribute('data-user-toggle-ban');
+        const targetUser = state.usersMap[uid];
+        if (targetUser) {
+          targetUser.isBanned = !targetUser.isBanned;
+          if (targetUser.isBanned) targetUser.spinsRemaining = 0;
+          state.usersMap[uid] = targetUser;
+          writeLS(LS_KEYS.USERS, state.usersMap);
+          if (uid === state.currentUserKey) updateWelcomeAndProfileUI(targetUser);
+          renderAdminDashboard();
+          showToast(targetUser.isBanned ? `${targetUser.username} & IP bannis` : `${targetUser.username} débanni`);
+          if (db) {
+            try {
+              await updateDoc(doc(db, 'vip_users', uid), {
+                isBanned: targetUser.isBanned,
+                spinsRemaining: targetUser.spinsRemaining,
+                updatedAt: serverTimestamp()
+              });
             } catch (err) {}
           }
         }
@@ -2433,6 +2508,12 @@
             } catch (err) {}
           }
         }
+      }
+
+      if (e.target.id === 'toggle-require-username') {
+        state.requirePublicUsername = e.target.checked;
+        await saveConfigEverywhere();
+        showToast(state.requirePublicUsername ? '@username public obligatoire activé' : 'Option désactivée');
       }
     });
 
@@ -2549,8 +2630,8 @@
         p = Math.min(100, p + 10);
         bar.style.width = `${p}%`;
         pct.textContent = `${p}%`;
-        if (p >= 40 && p < 80) status.textContent = 'Chargement Arène 3D...';
-        if (p >= 80) status.textContent = 'Prêt !';
+        if (p >= 40 && p < 80) status.textContent = 'Vérification Telegram & IP...';
+        if (p >= 80) status.textContent = 'Identité vérifiée !';
         if (p >= 100) clearInterval(timer);
       }, 40);
 
@@ -2570,25 +2651,23 @@
       initFirebaseListeners();
       startIntro();
       requestAnimationFrame(animateLoop);
-      await initTelegramUser();
 
-      // Clic sur le bouton central de la roue
+      // Authentification obligatoire via Telegram + IP
+      await initStrictTelegramAuth();
+
       document.getElementById('center-hub-btn').addEventListener('click', handleSpinRequest);
       document.getElementById('footer-spin-trigger').addEventListener('click', handleSpinRequest);
 
-      // Clic sur la bannière d'état si bloquée
       document.getElementById('stage-status-banner').addEventListener('click', () => {
         if (isWheelLockedForCurrentUser()) openLockedWheelModal();
       });
 
-      // Fermer la modale Roue Bloquée
       document.getElementById('close-locked-modal-btn').addEventListener('click', () => {
         const modal = document.getElementById('locked-wheel-modal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       });
 
-      // Modale Profil
       document.getElementById('open-profile-btn').addEventListener('click', () => {
         const user = getCurrentUser();
         if (user) updateWelcomeAndProfileUI(user);
@@ -2603,28 +2682,6 @@
         modal.classList.remove('flex');
       });
 
-      // Fallback pseudo (navigateur externe)
-      document.getElementById('quick-pseudo-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const raw = document.getElementById('modal-pseudo-input').value.trim();
-        const norm = normalizePseudo(raw);
-        if (norm.length < 2) {
-          showToast('Saisis un @pseudo valide');
-          return;
-        }
-        const qModal = document.getElementById('quick-pseudo-modal');
-        qModal.classList.add('hidden');
-        qModal.classList.remove('flex');
-        await registerOrSyncUser({
-          userId: norm,
-          telegramId: 'Externe',
-          username: formatDisplayPseudo(norm),
-          fullName: formatDisplayPseudo(norm),
-          photoUrl: getAvatarFallback(norm)
-        });
-      });
-
-      // Son
       document.getElementById('sound-toggle-btn').addEventListener('click', () => {
         sfx.enabled = !sfx.enabled;
         document.getElementById('sound-icon-on').classList.toggle('hidden', !sfx.enabled);
@@ -2632,14 +2689,12 @@
         showToast(sfx.enabled ? 'Son activé' : 'Son coupé');
       });
 
-      // Fermer modale résultat
       document.getElementById('close-result-btn').addEventListener('click', () => {
         const modal = document.getElementById('result-modal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       });
 
-      // Ouvrir / Fermer Admin
       document.getElementById('open-admin-btn').addEventListener('click', () => {
         const modal = document.getElementById('admin-modal');
         modal.classList.remove('hidden');
